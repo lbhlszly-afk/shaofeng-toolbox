@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>邵峰练字 · 全能教师工具箱</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body data-theme="celadon">
+  <div class="app-shell">
+    <!-- 左侧 19 合一古籍册页导航栏 -->
+    <aside class="sidebar no-print">
+      <div class="brand-box">
+        <div class="brand-seal">邵</div>
+        <div class="brand-info">
+          <h1>邵峰练字</h1>
+          <span>文 房 实 用 器</span>
+        </div>
+        <div class="brand-folio" title="v3.5 汝窑天青版">叁·伍</div>
+      </div>
+
+      <div class="nav-tools-bar">
+        <div class="nav-search-wrap">
+          <span class="nav-search-ico">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </span>
+          <input type="text" class="nav-search" id="navSearch" placeholder="检索功能（印章 / MP3）" />
+        </div>
+        <button type="button" class="nav-reset-btn" id="btnResetNav" title="恢复默认顺序并取消置顶">复位</button>
+      </div>
+
+      <div class="nav-scroll" id="sideNav">
+        <div class="nav-group-title">图 像 处 理</div>
+        <button class="nav-item active" data-tab="compress" data-title="图片压缩" data-sub="按目标 MB/KB 或自定义画质批量压缩，支持 Ctrl+V 粘贴">
+          <span class="ico"></span>图片压缩
+        </button>
+        <button class="nav-item" data-tab="collage" data-title="对比与优秀作业拼图" data-sub="练字前后蜕变对比图、优秀作业四宫格/九宫格/竖长图">
+          <span class="ico"></span>对比与作业拼图
+        </button>
+        <button class="nav-item" data-tab="longimg" data-title="超长图无缝拼接与切分" data-sub="多张长图竖拼/横拼书法长卷，或按段数与 A4 高度精准切分">
+          <span class="ico"></span>长图拼接与切分
+        </button>
+        <button class="nav-item" data-tab="crop" data-title="考级证件照与比例裁剪" data-sub="一寸/二寸/考级作品可视化裁切、一键换白蓝红底、限 200KB 导出">
+          <span class="ico"></span>证件照与裁剪
+        </button>
+        <button class="nav-item" data-tab="watermark" data-title="批量水印与电子盖章" data-sub="支持邵峰练字文字水印、Logo 或直接加盖书法印章">
+          <span class="ico"></span>批量水印 / 盖章
+        </button>
+        <button class="nav-item" data-tab="scan" data-title="作业拍照变白底黑字" data-sub="去除手机拍作业/字帖的灯光阴影与发黄，打印更省墨">
+          <span class="ico"></span>拍照变白底黑字
+        </button>
+        <button class="nav-item" data-tab="pdf" data-title="多图合并为 A4 PDF" data-sub="把多张字帖或作业照片一键排成标准 A4 PDF 文档">
+          <span class="ico"></span>图片合并 PDF
+        </button>
+        <button class="nav-item" data-tab="rename" data-title="批量改名与统一转格式" data-sub="一键规范整理学员考级照片文件名，并统一转为 JPG / PNG / WebP">
+          <span class="ico"></span>批量改名与转格式
+        </button>
+
+        <div class="nav-group-title">文 房 教 学</div>
+        <button class="nav-item" data-tab="copybook" data-title="自定义 A4 练字帖生成器" data-sub="田字格/米字格/回宫格/拼音格，支持导入楷书字库直接打印">
+          <span class="ico"></span>自定义练字帖
+        </button>
+        <button class="nav-item" data-tab="seal" data-title="印章与圆形专用章生成器" data-sub="支持中国圆形/椭圆专用章与传统书法篆刻章，自动读取本机全部中文字体">
+          <span class="ico"></span>印章 / 圆形专用章
+        </button>
+        <button class="nav-item" data-tab="cert" data-title="优秀学员喜报与奖状" data-sub="招生发圈神器，自动带邵峰练字落款与朱砂印章">
+          <span class="ico"></span>喜报 / 奖状生成
+        </button>
+        <button class="nav-item" data-tab="poster" data-title="招生二维码海报生成器" data-sub="寒暑假班/试听课/考级招生海报，上传老师微信二维码一键出图">
+          <span class="ico"></span>招生二维码海报
+        </button>
+
+        <div class="nav-group-title">音 频 处 理</div>
+        <button class="nav-item" data-tab="to_mp3" data-title="任意音频转 MP3" data-sub="微信语音/手机录音转通用 MP3，支持一键放大音量">
+          <span class="ico"></span>音频转 MP3
+        </button>
+        <button class="nav-item" data-tab="extract_mp3" data-title="视频提取音频 MP3" data-sub="一键剥离教学示范或古风背景乐视频中的声音">
+          <span class="ico"></span>视频提取音频
+        </button>
+
+        <div class="nav-group-title">影 像 剪 辑</div>
+        <button class="nav-item" data-tab="to_mp4" data-title="任意视频转标准 MP4" data-sub="苹果 MOV / 录屏 MKV 转通用 H.264 MP4，PPT 与微信通吃">
+          <span class="ico"></span>视频转标准 MP4
+        </button>
+        <button class="nav-item" data-tab="compress_video" data-title="视频压缩大小" data-sub="指定目标 MB（如 20MB 发微信群）或按画质一键压缩">
+          <span class="ico"></span>视频压缩大小
+        </button>
+        <button class="nav-item" data-tab="video_edit" data-title="静音、换配乐与变速旋转" data-sub="去教室杂音、换古风纯音乐、2倍速写字打卡、旋转纠偏">
+          <span class="ico"></span>静音 / 配乐 / 变速
+        </button>
+        <button class="nav-item" data-tab="trim" data-title="音视频精准裁剪" data-sub="按起止时间快速剪掉开头结尾杂音或多余画面">
+          <span class="ico"></span>音视频裁剪
+        </button>
+        <button class="nav-item" data-tab="vframe" data-title="视频逐帧抓拍与步骤图" data-sub="拖入示范写字视频，抓拍清晰关键帧并一键拼成笔法教学图">
+          <span class="ico"></span>视频抓拍 / 步骤图
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="engine-pill" id="engineBadge">检测本地引擎...</div>
+        <div class="sidebar-footer-row">
+          <button type="button" class="btn-update-entry" id="btnOpenUpdate" title="检查并在线更新工具箱">
+            <span class="update-dot"></span>
+            <span id="updateBtnLabel">检查更新</span>
+          </button>
+          <button type="button" class="btn-exit" id="btnExitApp">退出工具箱</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右侧画廊主工作区 -->
+    <div class="main-area">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <span class="topbar-title" id="topTitle">图片压缩</span>
+          <span class="topbar-sep"></span>
+          <span class="topbar-sub" id="topSub">按目标 MB/KB 或自定义画质批量压缩，支持 Ctrl+V 粘贴</span>
+        </div>
+        <div class="theme-switcher" id="themeSwitcher" title="切换界面东方雅韵主题">
+          <button type="button" class="theme-btn active" data-set-theme="celadon"><span class="dot" style="background:#9cb8b1;"></span>汝窑天青</button>
+          <button type="button" class="theme-btn" data-set-theme="xuan"><span class="dot" style="background:#dfd3bc;"></span>宋韵宣纸</button>
+          <button type="button" class="theme-btn" data-set-theme="ink"><span class="dot" style="background:#26302d;"></span>松烟墨玉</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <!-- ========== 1. 图片压缩 ========== -->
+        <section class="tab-page active no-print" id="page-compress">
+          <div class="panel">
+            <div class="sub-tabs" id="compModeTabs">
+              <button type="button" class="sub-tab active" data-cmode="target">🎯 按目标大小（指定 MB / KB）</button>
+              <button type="button" class="sub-tab" data-cmode="quality">🎚️ 按压缩程度（画质 / 尺寸）</button>
+            </div>
+
+            <div id="compTargetBox" class="grid-2">
+              <div class="field">
+                <label>目标文件大小上限</label>
+                <div class="row-nowrap">
+                  <input type="number" id="cTargetSize" value="1" min="1" max="100000" step="0.1" />
+                  <select id="cTargetUnit" style="width:90px;flex-shrink:0;font-weight:600;">
+                    <option value="MB" selected>MB</option>
+                    <option value="KB">KB</option>
+                  </select>
+                </div>
+                <div class="presets" id="cSizePresets">
+                  <button type="button" class="preset-btn" data-v="200" data-u="KB">200 KB</button>
+                  <button type="button" class="preset-btn" data-v="500" data-u="KB">500 KB</button>
+                  <button type="button" class="preset-btn active" data-v="1" data-u="MB">1 MB</button>
+                  <button type="button" class="preset-btn" data-v="2" data-u="MB">2 MB</button>
+                  <button type="button" class="preset-btn" data-v="5" data-u="MB">5 MB</button>
+                  <button type="button" class="preset-btn" data-v="10" data-u="MB">10 MB</button>
+                </div>
+              </div>
+              <div class="field">
+                <label><span>最低画质底线</span><span class="val" id="cMinQVal">35%</span></label>
+                <input type="range" id="cMinQ" min="10" max="85" step="5" value="35" />
+                <span class="hint">降到此画质仍超标时，自动等比缩小分辨率直到达标</span>
+                <label class="checkbox-row" style="margin-top:4px;">
+                  <input type="checkbox" id="cKeepSmaller" checked />
+                  <span>原图已小于目标大小时保持原图（不劣化）</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="compQualityBox" class="grid-2 hidden">
+              <div class="field">
+                <label><span>保留画质（越低压缩越狠）</span><span class="val" id="cQVal">75%</span></label>
+                <input type="range" id="cQRange" min="10" max="100" step="1" value="75" />
+                <div class="presets" id="cQPresets">
+                  <button type="button" class="preset-btn" data-q="90">轻度 90%</button>
+                  <button type="button" class="preset-btn active" data-q="75">均衡 75%</button>
+                  <button type="button" class="preset-btn" data-q="55">强力 55%</button>
+                  <button type="button" class="preset-btn" data-q="35">极限 35%</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>限制最大边长（可选）</label>
+                <select id="cMaxDim">
+                  <option value="0" selected>不限制（保持原分辨率）</option>
+                  <option value="2560">2560 px (2K)</option>
+                  <option value="1920">1920 px (1080P)</option>
+                  <option value="1280">1280 px (公众号/朋友圈)</option>
+                  <option value="800">800 px (考级报名)</option>
+                  <option value="custom">自定义像素...</option>
+                </select>
+                <input type="number" id="cCustomDim" class="hidden" value="1600" min="64" max="20000" />
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+              <div class="field">
+                <label>输出格式</label>
+                <select id="cFormat">
+                  <option value="image/jpeg" selected>JPEG (.jpg) — 兼容性最好，压缩率高（推荐）</option>
+                  <option value="image/webp">WebP (.webp) — 同画质更小，支持透明</option>
+                  <option value="image/png">PNG (.png) — 无损（靠缩放减体积）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>透明底转 JPG 填充色</label>
+                <select id="cBgColor">
+                  <option value="#ffffff" selected>纯白背景</option>
+                  <option value="#000000">纯黑背景</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="dropzone" id="cDrop">
+            <div class="ico">📂</div>
+            <h4>点击选择图片，或拖入多张图片（支持 Ctrl + V 粘贴截图）</h4>
+            <p>支持批量压缩，完成后可单张下载或一键打包 ZIP</p>
+            <input type="file" id="cInput" accept="image/*" multiple class="hidden" />
+          </div>
+
+          <div class="panel">
+            <div class="toolbar">
+              <div class="stats" id="cStats"><span>尚未添加图片</span></div>
+              <div class="row">
+                <button type="button" class="btn btn-outline" id="cBtnRedo" disabled>🔄 按新参数重压</button>
+                <button type="button" class="btn btn-success" id="cBtnZip" disabled>📦 打包下载 (ZIP)</button>
+                <button type="button" class="btn btn-danger-ghost" id="cBtnClear" disabled>🗑️ 清空</button>
+              </div>
+            </div>
+            <div class="file-list" id="cList"><div class="empty">拖入图片后自动压缩，点击缩略图可前后对比画质</div></div>
+          </div>
+        </section>
+
+        <!-- ========== 2. 对比与优秀作业拼图 ========== -->
+        <section class="tab-page no-print" id="page-collage">
+          <div class="panel">
+            <div class="sub-tabs" id="colModeTabs">
+              <button type="button" class="sub-tab active" data-colmode="compare">✨ 练字前后对比图（招生神器）</button>
+              <button type="button" class="sub-tab" data-colmode="grid">🧩 优秀作业四宫格 / 九宫格 / 长图</button>
+            </div>
+
+            <div id="colCompareBox">
+              <div class="grid-2" style="margin-bottom:13px;">
+                <div class="pair-upload" id="colBeforeBox">
+                  <strong>① 点击或拖入「练字前」作品图</strong>
+                  <p class="hint">JPG / PNG 均可</p>
+                  <img id="colBeforeThumb" class="hidden" alt="" />
+                  <input type="file" id="colBeforeInput" accept="image/*" class="hidden" />
+                </div>
+                <div class="pair-upload" id="colAfterBox">
+                  <strong>② 点击或拖入「练字后」作品图</strong>
+                  <p class="hint">JPG / PNG 均可</p>
+                  <img id="colAfterThumb" class="hidden" alt="" />
+                  <input type="file" id="colAfterInput" accept="image/*" class="hidden" />
+                </div>
+              </div>
+
+              <div class="grid-auto">
+                <div class="field">
+                  <label>顶部大标题</label>
+                  <input type="text" id="colTitle" value="邵峰练字 · 学员书写蜕变对比" />
+                </div>
+                <div class="field">
+                  <label>底部校区落款</label>
+                  <input type="text" id="colFooter" value="邵峰练字 · 写好中国字，做好中国人" />
+                </div>
+                <div class="field">
+                  <label>图 1 角标</label>
+                  <input type="text" id="colTag1" value="练字前" />
+                </div>
+                <div class="field">
+                  <label>图 2 角标</label>
+                  <input type="text" id="colTag2" value="练字后" />
+                </div>
+                <div class="field">
+                  <label>对比方向</label>
+                  <select id="colDir">
+                    <option value="horizontal" selected>左右对比（横图/朋友圈推荐）</option>
+                    <option value="vertical">上下对比（竖屏长图）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>海报配色</label>
+                  <select id="colTheme">
+                    <option value="rice" selected>素雅宣纸米黄（国风推荐）</option>
+                    <option value="white">极简纯白</option>
+                    <option value="ink">墨绿书香</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div id="colGridBox" class="hidden">
+              <div class="dropzone" id="colGridDrop" style="padding:16px;">
+                <h4>📂 点击或拖入多张优秀作业照片（2 ~ 12 张）</h4>
+                <p>自动对齐拼接成朋友圈四宫格、九宫格或竖版长图</p>
+                <input type="file" id="colGridInput" accept="image/*" multiple class="hidden" />
+              </div>
+              <div class="grid-auto">
+                <div class="field">
+                  <label>拼图列数</label>
+                  <select id="colGridCols">
+                    <option value="2" selected>2 列（四宫格 / 六宫格）</option>
+                    <option value="3">3 列（九宫格）</option>
+                    <option value="1">1 列（竖版长图）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>顶部标题</label>
+                  <input type="text" id="colGridTitle" value="邵峰练字 · 本周优秀作业展示" />
+                </div>
+                <div class="field">
+                  <label>底部落款</label>
+                  <input type="text" id="colGridFooter" value="邵峰练字 · 优秀学员风采" />
+                </div>
+                <div class="field">
+                  <label>裁剪方式</label>
+                  <select id="colGridFit">
+                    <option value="cover" selected>统一居中裁剪（最整齐）</option>
+                    <option value="contain">保留完整画面不裁切</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row" style="margin-top:10px;">
+                <span class="hint" id="colGridCount">已选 0 张作业图</span>
+                <button type="button" class="btn btn-danger-ghost btn-sm" id="colGridClear">清空已选图片</button>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:14px;justify-content:flex-end;">
+              <button type="button" class="btn btn-outline" id="colBtnRefresh">🔄 刷新预览</button>
+              <button type="button" class="btn btn-primary" id="colBtnDownload">⬇️ 导出高清拼图 (.jpg)</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">实时效果预览 <small>导出分辨率高达 1800px，发朋友圈清晰不糊</small></div>
+            <div class="preview-stage"><canvas id="colCanvas" width="900" height="500"></canvas></div>
+          </div>
+        </section>
+
+        <!-- ========== 3. 批量加水印 / 盖电子印章 ========== -->
+        <section class="tab-page no-print" id="page-watermark">
+          <div class="panel">
+            <div class="panel-title">
+              水印与盖章样式设置
+              <small>可加「邵峰练字」防盗水印，或直接加盖在印章生成器里刻好的红章</small>
+            </div>
+            <div class="grid-auto">
+              <div class="field">
+                <label>水印/盖章类型</label>
+                <select id="wmType">
+                  <option value="text" selected>文字水印（默认：邵峰练字）</option>
+                  <option value="logo">图片 Logo / 书法电子印章</option>
+                </select>
+              </div>
+              <div class="field" id="wmTextField">
+                <label>水印文字</label>
+                <input type="text" id="wmText" value="邵峰练字 · 优秀作品" />
+              </div>
+              <div class="field hidden" id="wmLogoField">
+                <label>上传 Logo / 印章 PNG（也可从印章页一键导入）</label>
+                <input type="file" id="wmLogoInput" accept="image/*" style="padding:5px;" />
+                <span class="hint" id="wmLogoHint">尚未载入图片印章</span>
+              </div>
+              <div class="field">
+                <label>位置布局</label>
+                <select id="wmLayout">
+                  <option value="tile" selected>满屏斜向平铺（最防盗图）</option>
+                  <option value="br">右下角落款（盖章推荐）</option>
+                  <option value="bl">左下角落款</option>
+                  <option value="tr">右上角</option>
+                  <option value="center">正中央</option>
+                </select>
+              </div>
+              <div class="field">
+                <label><span>大小比例</span><span class="val" id="wmSizeVal">4.5%</span></label>
+                <input type="range" id="wmSize" min="1.5" max="15" step="0.5" value="4.5" />
+              </div>
+              <div class="field">
+                <label><span>透明度</span><span class="val" id="wmAlphaVal">30%</span></label>
+                <input type="range" id="wmAlpha" min="5" max="100" step="1" value="30" />
+              </div>
+              <div class="field">
+                <label>颜色 & 旋转角度</label>
+                <div class="row-nowrap">
+                  <input type="color" id="wmColor" value="#2f5d50" />
+                  <input type="number" id="wmAngle" value="-25" min="-90" max="90" style="width:82px;" />
+                  <span class="hint">度</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dropzone" id="wmDrop">
+            <div class="ico">🏷️</div>
+            <h4>点击或拖入多张学生作业/宣传图</h4>
+            <p>支持批量加水印或批量盖电子红章，一键打包下载 ZIP</p>
+            <input type="file" id="wmInput" accept="image/*" multiple class="hidden" />
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-title">首张效果预览</div>
+              <div class="preview-stage" style="min-height:230px;"><canvas id="wmPreviewCanvas" width="500" height="320"></canvas></div>
+            </div>
+            <div class="panel">
+              <div class="toolbar">
+                <div class="stats" id="wmStats"><span>已选 0 张图片</span></div>
+                <div class="row">
+                  <button type="button" class="btn btn-success btn-sm" id="wmBtnExport" disabled>📦 批量生成下载</button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm" id="wmBtnClear" disabled>清空</button>
+                </div>
+              </div>
+              <div class="file-list" id="wmList"><div class="empty">添加图片后可预览并一键批量导出</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 4. 拍照变白底黑字 ========== -->
+        <section class="tab-page no-print" id="page-scan">
+          <div class="panel">
+            <div class="panel-title">作业/字帖扫描增强 <small>去除手机拍出的灰色背景与灯光阴影，打印超省墨</small></div>
+            <div class="grid-3">
+              <div class="field">
+                <label>增强模式</label>
+                <select id="scMode">
+                  <option value="bleach" selected>智能去底漂白（保留墨色浓淡，推荐）</option>
+                  <option value="bw">纯黑白打印版（彻底白底黑字）</option>
+                  <option value="color">原彩去黄提亮（保留红笔批改痕迹）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label><span>白底漂白强度</span><span class="val" id="scWhiteVal">68%</span></label>
+                <input type="range" id="scWhite" min="20" max="95" step="1" value="68" />
+              </div>
+              <div class="field">
+                <label><span>字迹加深强度</span><span class="val" id="scDarkVal">45%</span></label>
+                <input type="range" id="scDark" min="0" max="90" step="1" value="45" />
+              </div>
+            </div>
+          </div>
+
+          <div class="dropzone" id="scDrop">
+            <div class="ico">📸</div>
+            <h4>点击或拖入手机拍的作业照片 / 字帖照片（支持批量）</h4>
+            <p>处理后可点击「对比」查看原图与白底黑字效果</p>
+            <input type="file" id="scInput" accept="image/*" multiple class="hidden" />
+          </div>
+
+          <div class="panel">
+            <div class="toolbar">
+              <div class="stats" id="scStats"><span>尚未添加照片</span></div>
+              <div class="row">
+                <button type="button" class="btn btn-outline" id="scBtnRedo" disabled>🔄 按新参数重算</button>
+                <button type="button" class="btn btn-success" id="scBtnZip" disabled>📦 批量下载</button>
+                <button type="button" class="btn btn-danger-ghost" id="scBtnClear" disabled>🗑️ 清空</button>
+              </div>
+            </div>
+            <div class="file-list" id="scList"><div class="empty">拖入照片后自动变白底黑字</div></div>
+          </div>
+        </section>
+
+        <!-- ========== 5. 图片合 PDF ========== -->
+        <section class="tab-page no-print" id="page-pdf">
+          <div class="panel">
+            <div class="panel-title">PDF 排版设置 <small>把一叠学生字帖、教案照片合并成单个标准 A4 PDF 文件</small></div>
+            <div class="grid-auto">
+              <div class="field">
+                <label>页面方向</label>
+                <select id="pdfOrient">
+                  <option value="portrait" selected>标准 A4 竖版（打印首选）</option>
+                  <option value="landscape">标准 A4 横版</option>
+                  <option value="auto">每页自动适配图片横竖</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>页边距</label>
+                <select id="pdfMargin">
+                  <option value="24" selected>标准留白</option>
+                  <option value="8">窄边距</option>
+                  <option value="0">无边距铺满</option>
+                </select>
+              </div>
+              <div class="field">
+                <label><span>图片清晰度</span><span class="val" id="pdfQVal">85%</span></label>
+                <input type="range" id="pdfQ" min="40" max="98" step="2" value="85" />
+              </div>
+              <div class="field">
+                <label>导出文件名</label>
+                <input type="text" id="pdfName" value="邵峰练字_讲义合集" />
+              </div>
+            </div>
+          </div>
+
+          <div class="dropzone" id="pdfDrop">
+            <div class="ico">📑</div>
+            <h4>点击或拖入多张图片（可上下调顺序）</h4>
+            <p>纯本地离线合成标准 PDF</p>
+            <input type="file" id="pdfInput" accept="image/*" multiple class="hidden" />
+          </div>
+
+          <div class="panel">
+            <div class="toolbar">
+              <div class="stats" id="pdfStats"><span>已选 0 页图片</span></div>
+              <div class="row">
+                <button type="button" class="btn btn-primary" id="pdfBtnMake" disabled>📥 一键生成下载 PDF</button>
+                <button type="button" class="btn btn-danger-ghost" id="pdfBtnClear" disabled>🗑️ 清空</button>
+              </div>
+            </div>
+            <div class="file-list" id="pdfList"><div class="empty">拖入图片后可调整顺序，一键合成 PDF</div></div>
+          </div>
+        </section>
+
+        <!-- ========== 6. 自定义 A4 练字帖生成器 ========== -->
+        <section class="tab-page" id="page-copybook">
+          <div class="panel no-print">
+            <div class="panel-title">✍️ 自定义 A4 练字帖设置 <small>支持导入自己的楷书/硬笔字体，一键打印 A4</small></div>
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div class="field">
+                <label>练字内容（留空即可生成纯空白练字纸）</label>
+                <textarea id="cbText">床前明月光疑是地上霜举头望明月低头思故乡</textarea>
+                <div class="presets" id="cbSampleBtns">
+                  <button type="button" class="preset-btn" data-txt="一二三四十木禾上下土个八入大天人火文六七儿九无口日中">一年级常用字</button>
+                  <button type="button" class="preset-btn" data-txt="床前明月光疑是地上霜举头望明月低头思故乡">静夜思</button>
+                  <button type="button" class="preset-btn" data-txt="春眠不觉晓处处闻啼鸟夜来风雨声花落知多少">春晓</button>
+                  <button type="button" class="preset-btn" data-txt="">纯空白练字纸</button>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label>字帖抬头标题</label>
+                  <input type="text" id="cbTitle" value="邵峰练字 · 每日规范书写" />
+                </div>
+                <div class="field">
+                  <label>底部落款</label>
+                  <input type="text" id="cbFooter" value="邵峰练字 印制" />
+                </div>
+                <div class="field">
+                  <label>排版方式</label>
+                  <select id="cbMode">
+                    <option value="row" selected>每字一行（1例字+描红+空白）</option>
+                    <option value="flow">连续排版（古诗/课文填格）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>格子类型</label>
+                  <select id="cbGridType">
+                    <option value="tian" selected>田字格</option>
+                    <option value="mi">米字格</option>
+                    <option value="hui">回宫格</option>
+                    <option value="pinyin">拼音田字格</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-auto">
+              <div class="field">
+                <label>每行格数</label>
+                <select id="cbCols">
+                  <option value="8">8 格（大字/低年级）</option>
+                  <option value="10" selected>10 格（标准适中）</option>
+                  <option value="12">12 格（小字/高年级）</option>
+                </select>
+              </div>
+              <div class="field" id="cbTraceField">
+                <label><span>每行描红格数（含首字）</span><span class="val" id="cbTraceVal">5 格</span></label>
+                <input type="range" id="cbTraceCount" min="1" max="12" step="1" value="5" />
+              </div>
+              <div class="field">
+                <label>格线颜色</label>
+                <select id="cbGridColor">
+                  <option value="#2f7d57" selected>护眼翠绿</option>
+                  <option value="#c94a4a">传统朱砂红</option>
+                  <option value="#78716c">素雅打印灰</option>
+                  <option value="#222222">经典纯黑</option>
+                </select>
+              </div>
+              <div class="field">
+                <label><span>描红浅色度</span><span class="val" id="cbTraceAlphaVal">28%</span></label>
+                <input type="range" id="cbTraceAlpha" min="10" max="75" step="2" value="28" />
+              </div>
+              <div class="field">
+                <label>字体（已自动探查本机字库）</label>
+                <select id="cbFont" class="sys-font-select" data-font-role="copybook">
+                  <option value="'KaiTi', 'STKaiti', '楷体', serif" selected>楷体（系统内置，练字首选）</option>
+                  <option value="'FZKai-Z03S', '方正楷体简体', 'KaiTi', serif">方正楷体简体</option>
+                  <option value="'FZSuXinShiLiuKaiS-R-GB', '方正苏新诗柳楷简体', 'KaiTi', serif">方正苏新诗柳楷简体</option>
+                  <option value="'STXingkai', '华文行楷', 'KaiTi', serif">华文行楷</option>
+                  <option value="'FangSong', 'STFangsong', '仿宋', serif">仿宋</option>
+                  <option value="'SimSun', 'STSong', '宋体', serif">宋体</option>
+                  <option value="'Microsoft YaHei', sans-serif">黑体</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>导入书法字体 (.ttf/.otf)</label>
+                <input type="file" id="cbCustomFont" accept=".ttf,.otf,.woff,.woff2" style="padding:5px;" />
+                <span class="hint" id="cbFontHint">可选：加载田英章/硬笔楷书等</span>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:14px;justify-content:flex-end;">
+              <button type="button" class="btn btn-primary" id="cbBtnPrint">🖨️ 直接打印 / 另存 A4 PDF</button>
+            </div>
+          </div>
+          <div class="sheet-preview-wrapper" id="cbPreviewWrap"></div>
+        </section>
+
+        <!-- ========== 7. 印章与圆形专用章生成器（v3.3 极简好用 + 专业折叠精调） ========== -->
+        <section class="tab-page no-print" id="page-seal">
+          <div class="grid-2" style="grid-template-columns: 1.24fr 0.96fr; align-items: start;">
+            <div class="panel">
+              <div class="panel-title">
+                🏮 印章样式定制
+                <small id="sealFontCountHint">正在探测本机中文字体库...</small>
+              </div>
+
+              <div class="sub-tabs" id="sealModeTabs">
+                <button type="button" class="sub-tab active" data-smode="round_official">🔴 圆形 / 椭圆专用章</button>
+                <button type="button" class="sub-tab" data-smode="calligraphy">🏮 传统书法篆刻章</button>
+              </div>
+
+              <!-- 模式 A：极简常用 5 步 + 可折叠高级微调 -->
+              <div id="sealOfficialBox">
+                <!-- ① 一键模板 -->
+                <div class="field" style="margin-bottom:13px;">
+                  <label>① 选常用样式模板</label>
+                  <div class="presets" id="offSealPresets">
+                    <button type="button" class="preset-btn active" data-shape="circle" data-top="邵峰练字书法培训中心" data-mid="教学专用章" data-bot="2026010088668" data-center="star" data-ring="single">🔴 标准圆章</button>
+                    <button type="button" class="preset-btn" data-shape="circle" data-top="邵峰练字教学教研部" data-mid="优秀作业评定" data-bot="" data-center="star" data-ring="single">⭐ 优秀作业章</button>
+                    <button type="button" class="preset-btn" data-shape="circle" data-top="邵峰练字规范书写班" data-mid="结业纪念章" data-bot="2026·SHAOFENG" data-center="char" data-cchar="邵" data-ring="double">🏅 双圈纪念章</button>
+                    <button type="button" class="preset-btn" data-shape="ellipse" data-top="邵峰练字书法培训中心" data-mid="考级报名专用章" data-bot="2026010088668" data-center="none" data-ring="single">🥚 椭圆专用章</button>
+                  </div>
+                </div>
+
+                <!-- ② 改文字 -->
+                <div class="grid-2" style="margin-bottom:12px;">
+                  <div class="field" style="grid-column:1 / -1;">
+                    <label>② 上面一圈主文字（改几个字都会自动排整齐）</label>
+                    <input type="text" id="offTopText" value="邵峰练字书法培训中心" maxlength="28" placeholder="例如：邵峰练字书法培训中心" />
+                  </div>
+                  <div class="field">
+                    <label>下面一行副文字（可留空）</label>
+                    <input type="text" id="offMidText" value="教学专用章" maxlength="14" placeholder="如：教学专用章 / 优秀作业" />
+                  </div>
+                  <div class="field">
+                    <label>底部小字 / 编号（可留空）</label>
+                    <input type="text" id="offBotText" value="2026010088668" maxlength="24" placeholder="留空则不显示" />
+                  </div>
+                </div>
+
+                <!-- ③ 字体与字形形态（默认原字形不拉伸！） -->
+                <div class="field" style="margin-bottom:12px;">
+                  <label>③ 字形形态（默认保持字体原样，绝不糊里糊涂拉扁）</label>
+                  <div class="presets" id="offStretchPresets">
+                    <button type="button" class="preset-btn active" data-stretch="100">✅ 原字形（不拉伸）</button>
+                    <button type="button" class="preset-btn" data-stretch="85">微修长（85%）</button>
+                    <button type="button" class="preset-btn" data-stretch="72">公章瘦长（72%）</button>
+                  </div>
+                </div>
+
+                <!-- ④ 中心图案与离圈松紧 -->
+                <div class="grid-2" style="margin-bottom:10px;">
+                  <div class="field">
+                    <label>④ 中心图案</label>
+                    <div class="row-nowrap">
+                      <select id="offCenterType">
+                        <option value="star" selected>★ 标准正五角星</option>
+                        <option value="char">自定义书法单字</option>
+                        <option value="none">留空无中心图案</option>
+                      </select>
+                      <input type="text" id="offCenterChar" value="邵" maxlength="2" class="hidden" style="width:58px;text-align:center;font-weight:700;" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label><span>⑤ 外圈字离边框松紧</span><span class="val" id="offMarginVal">标准 (16px)</span></label>
+                    <input type="range" id="offMargin" min="0" max="65" step="1" value="16" />
+                    <div class="slider-ticks"><span>紧贴外圈</span><span>标准</span><span>往里收</span></div>
+                  </div>
+                </div>
+
+                <!-- 智能排版与一键回正条 -->
+                <div class="row" style="justify-content:space-between;margin-top:4px;padding:8px 11px;background:var(--card-soft);border:1px solid var(--border);border-radius:10px;">
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="offAutoFit" checked />
+                    <span>✨ 智能自动排版（按字数自动算字号与弧度）</span>
+                  </label>
+                  <button type="button" class="btn btn-outline btn-sm" id="offBtnReset">↺ 恢复回正</button>
+                </div>
+
+                <!-- 折叠高级精细微调抽屉（默认收起，保持主界面清爽！） -->
+                <details class="adv-drawer" id="offAdvDrawer">
+                  <summary>
+                    <span>⚙️ 展开高级精细微调（字号 / 弧度 / 边框 / 五角星 / 副字 / 底码）</span>
+                    <span class="adv-arrow">▼</span>
+                  </summary>
+                  <div class="adv-drawer-body">
+                    <div class="seal-section-box">
+                      <div class="seal-section-title"><span>外形与双圈边框</span><span>支持 42mm 正圆 / 40×30mm 椭圆</span></div>
+                      <div class="grid-3">
+                        <div class="field">
+                          <label>印章外形</label>
+                          <select id="offShape">
+                            <option value="circle" selected>标准正圆</option>
+                            <option value="ellipse">横向椭圆</option>
+                          </select>
+                        </div>
+                        <div class="field">
+                          <label>边框样式</label>
+                          <select id="offRingStyle">
+                            <option value="single" selected>标准单粗红圈</option>
+                            <option value="double">外粗内细双红圈</option>
+                            <option value="double_equal">双等宽红圈</option>
+                          </select>
+                        </div>
+                        <div class="field">
+                          <label><span>双圈间距</span><span class="val" id="offInnerGapVal">10 px</span></label>
+                          <input type="range" id="offInnerGap" min="4" max="32" step="1" value="10" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="seal-section-box">
+                      <div class="seal-section-title"><span>外圈主文字微调</span><span>手动拖动将关闭自动排版</span></div>
+                      <div class="grid-3">
+                        <div class="field">
+                          <label><span>主文字字号</span><span class="val" id="offFontSizeVal">66 px</span></label>
+                          <input type="range" id="offFontSize" min="32" max="112" step="1" value="66" />
+                        </div>
+                        <div class="field">
+                          <label><span>宽窄比例微调</span><span class="val" id="offStretchVal">100%</span></label>
+                          <input type="range" id="offStretch" min="45" max="115" step="1" value="100" />
+                        </div>
+                        <div class="field">
+                          <label><span>环绕张角弧度</span><span class="val" id="offArcVal">242°</span></label>
+                          <input type="range" id="offArc" min="110" max="310" step="2" value="242" />
+                        </div>
+                        <div class="field">
+                          <label><span>整体旋转角度</span><span class="val" id="offRotateVal">0°</span></label>
+                          <input type="range" id="offRotate" min="-30" max="30" step="1" value="0" />
+                        </div>
+                        <div class="field">
+                          <label><span>笔画饱满增粗</span><span class="val" id="offBoldVal">0.5</span></label>
+                          <input type="range" id="offBold" min="0" max="3.5" step="0.5" value="0.5" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="seal-section-box">
+                      <div class="seal-section-title"><span>中心五角星 / 副文字 / 底码微调</span></div>
+                      <div class="grid-3">
+                        <div class="field">
+                          <label><span>中心图案大小</span><span class="val" id="offStarSizeVal">90 px</span></label>
+                          <input type="range" id="offStarSize" min="30" max="145" step="2" value="90" />
+                        </div>
+                        <div class="field">
+                          <label><span>中心上下位置</span><span class="val" id="offStarYVal">0 px</span></label>
+                          <input type="range" id="offStarY" min="-60" max="60" step="2" value="0" />
+                        </div>
+                        <div class="field">
+                          <label><span>副文字字号</span><span class="val" id="offMidSizeVal">38 px</span></label>
+                          <input type="range" id="offMidSize" min="18" max="64" step="1" value="38" />
+                        </div>
+                        <div class="field">
+                          <label><span>副文字上下位置</span><span class="val" id="offMidYVal">134 px</span></label>
+                          <input type="range" id="offMidY" min="50" max="205" step="2" value="134" />
+                        </div>
+                        <div class="field">
+                          <label><span>副文字字间距</span><span class="val" id="offMidSpaceVal">3 px</span></label>
+                          <input type="range" id="offMidSpace" min="0" max="26" step="1" value="3" />
+                        </div>
+                        <div class="field">
+                          <label><span>底码离外圈距离</span><span class="val" id="offBotMarginVal">16 px</span></label>
+                          <input type="range" id="offBotMargin" min="4" max="60" step="1" value="16" />
+                        </div>
+                        <div class="field">
+                          <label><span>底码字号</span><span class="val" id="offBotSizeVal">22 px</span></label>
+                          <input type="range" id="offBotSize" min="12" max="36" step="1" value="22" />
+                        </div>
+                        <div class="field">
+                          <label><span>底码张角</span><span class="val" id="offBotArcVal">76°</span></label>
+                          <input type="range" id="offBotArc" min="24" max="140" step="2" value="76" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <!-- 模式 B：传统书法篆刻章 -->
+              <div id="sealCalligBox" class="hidden">
+                <div class="field" style="margin-bottom:10px;">
+                  <label>常用书法印章模板</label>
+                  <div class="presets" id="sealPresets">
+                    <button type="button" class="preset-btn active" data-txt="邵峰练字" data-style="zhu" data-shape="square">邵峰练字(朱文方章)</button>
+                    <button type="button" class="preset-btn" data-txt="邵峰之印" data-style="bai" data-shape="square">邵峰之印(白文方章)</button>
+                    <button type="button" class="preset-btn" data-txt="优" data-style="zhu" data-shape="circle">评语章：优</button>
+                    <button type="button" class="preset-btn" data-txt="赏" data-style="bai" data-shape="circle">评语章：赏</button>
+                    <button type="button" class="preset-btn" data-txt="极佳" data-style="zhu" data-shape="oval">闲章：极佳</button>
+                    <button type="button" class="preset-btn" data-txt="笔墨生香" data-style="bai" data-shape="tall">引首章：笔墨生香</button>
+                    <button type="button" class="preset-btn" data-txt="进步之星" data-style="zhu" data-shape="square">进步之星</button>
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  <div class="field">
+                    <label>印章文字（建议 1 ~ 4 字）</label>
+                    <input type="text" id="sealText" value="邵峰练字" maxlength="6" />
+                  </div>
+                  <div class="field">
+                    <label>雕刻风格</label>
+                    <select id="sealStyle">
+                      <option value="zhu" selected>朱文（阳刻：红框红字，清雅）</option>
+                      <option value="bai">白文（阴刻：红底白字，厚重）</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>印章形状</label>
+                    <select id="sealShape">
+                      <option value="square" selected>传统方章（最常用）</option>
+                      <option value="circle">圆形印章（评语/落款）</option>
+                      <option value="oval">椭圆形闲章</option>
+                      <option value="tall">竖长引首章</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>排列方向</label>
+                    <select id="sealDir">
+                      <option value="trad" selected>传统金石竖排（从右往左）</option>
+                      <option value="modern">现代从左到右横排</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label><span>字号缩放</span><span class="val" id="sealScaleVal">92%</span></label>
+                    <input type="range" id="sealScale" min="65" max="115" step="1" value="92" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- 共用：字体、印泥色与做旧 -->
+              <div class="grid-2" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+                <div class="field">
+                  <label>选择字体（公章规范推荐宋体 / 小标宋）</label>
+                  <select id="sealFont" class="sys-font-select" data-font-role="seal">
+                    <option value="'SimSun', '宋体', 'STSong', serif" selected>宋体（标准公章规范字体）</option>
+                    <option value="'FZXiaoBiaoSong-B05S', '方正小标宋简体', 'SimSun', serif">方正小标宋简体（大气厚重）</option>
+                    <option value="'STZhongsong', '华文中宋', 'SimSun', serif">华文中宋（圆润清晰）</option>
+                    <option value="'FangSong', 'STFangsong', '仿宋', serif">仿宋（清雅端庄）</option>
+                    <option value="'DFJinWenGB Std W3', '华康金文体 Std W3', 'LiSu', serif">华康金文体（古篆印章感）</option>
+                    <option value="'LiSu', 'STLiti', '隶书', serif">隶书（古典金石）</option>
+                    <option value="'KaiTi', 'STKaiti', '楷体', serif">楷体（端庄大方）</option>
+                    <option value="'STXingkai', '华文行楷', 'KaiTi', serif">华文行楷</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>印泥颜色</label>
+                  <div class="color-swatches" id="sealSwatches">
+                    <button type="button" class="swatch-btn active" data-col="#e01515" style="background:#e01515;" title="标准公章正大红"></button>
+                    <button type="button" class="swatch-btn" data-col="#b82925" style="background:#b82925;" title="传统朱砂红"></button>
+                    <button type="button" class="swatch-btn" data-col="#8f1d1d" style="background:#8f1d1d;" title="八宝印泥深红"></button>
+                    <button type="button" class="swatch-btn" data-col="#1f1d1a" style="background:#1f1d1a;" title="墨印黑章"></button>
+                    <input type="color" id="sealColor" value="#e01515" title="自定义任意颜色" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label><span>边框粗细</span><span class="val" id="sealBorderVal">16</span></label>
+                  <input type="range" id="sealBorder" min="6" max="28" step="1" value="16" />
+                </div>
+                <div class="field">
+                  <label><span>真实印泥做旧质感</span><span class="val" id="sealWearVal">10%</span></label>
+                  <input type="range" id="sealWear" min="0" max="70" step="2" value="10" />
+                </div>
+                <div class="field" style="grid-column:1 / -1;">
+                  <label>可选：上传电脑里的自定义字体 (.ttf / .otf)</label>
+                  <input type="file" id="sealCustomFont" accept=".ttf,.otf,.woff,.woff2" style="padding:5px;" />
+                  <span class="hint">注：本工具仅用于书法教学评定、作品落款、结业纪念与荣誉喜报展示，请勿用于非法用途。</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel" style="display:flex;flex-direction:column;position:sticky;top:0;">
+              <div class="panel-title">高清印章实时预览 <small>600px 打印级透明 PNG</small></div>
+              <div class="preview-stage" style="flex:1;min-height:360px;">
+                <canvas id="sealCanvas" width="600" height="600" style="box-shadow:none;"></canvas>
+              </div>
+              <div class="seal-status-pill" id="sealStatusPill">当前：宋体 · 字形：原形态（未拉伸） · 600×600 透明PNG</div>
+              <div class="row" style="margin-top:14px;justify-content:center;">
+                <button type="button" class="btn btn-seal" id="sealBtnDl">⬇️ 下载透明 PNG 印章</button>
+                <button type="button" class="btn btn-primary" id="sealBtnToWm">🏷️ 一键去给作品盖章</button>
+                <button type="button" class="btn btn-outline" id="sealBtnToCert">🏆 同步到喜报/奖状</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 8. 优秀学员喜报 / 奖状生成器（全新！） ========== -->
+        <section class="tab-page no-print" id="page-cert">
+          <div class="grid-2" style="grid-template-columns: 1fr 1.15fr;">
+            <div class="panel">
+              <div class="panel-title">🏆 学员喜报 / 荣誉奖状定制 <small>自动加盖「邵峰练字」朱砂印章</small></div>
+
+              <div class="field" style="margin-bottom:10px;">
+                <label>场景快捷模板</label>
+                <div class="presets" id="certPresets">
+                  <button type="button" class="preset-btn active" data-layout="poster" data-title="优秀学员喜报" data-award="本月书写进步之星" data-theme="redgold">🎉 朋友圈竖版喜报</button>
+                  <button type="button" class="preset-btn" data-layout="cert" data-title="荣 誉 证 书" data-award="书写小明星" data-theme="rice">🏅 横版打印奖状</button>
+                  <button type="button" class="preset-btn" data-layout="poster" data-title="考级通过喜报" data-award="硬笔书法考级顺利通过" data-theme="redgold">📜 考级通过喜报</button>
+                  <button type="button" class="preset-btn" data-layout="poster" data-title="优秀作业表扬榜" data-award="本周最佳卷面奖" data-theme="green">🌿 优秀作业表扬卡</button>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label>版式</label>
+                  <select id="certLayout">
+                    <option value="poster" selected>竖版喜报海报（适合微信发圈）</option>
+                    <option value="cert">横版标准奖状（适合 A4 打印）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>视觉配色</label>
+                  <select id="certTheme">
+                    <option value="redgold" selected>喜庆朱砂红金（招生最吸睛）</option>
+                    <option value="rice">国风宣纸墨韵（书香雅致）</option>
+                    <option value="green">典雅松绿书院</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>机构名称</label>
+                  <input type="text" id="certOrg" value="邵峰练字" />
+                </div>
+                <div class="field">
+                  <label>主标题</label>
+                  <input type="text" id="certTitle" value="优秀学员喜报" />
+                </div>
+                <div class="field">
+                  <label>学员姓名</label>
+                  <input type="text" id="certStudent" value="张小明 同学" />
+                </div>
+                <div class="field">
+                  <label>荣获称号 / 奖项</label>
+                  <input type="text" id="certAward" value="本月书写进步之星" />
+                </div>
+              </div>
+
+              <div class="field" style="margin-top:10px;">
+                <label>老师寄语 / 颁奖词</label>
+                <textarea id="certDesc">在近期规范字书写练习中，坐姿端正、运笔稳健、字形结构进步显著，特发此喜报，望继续保持，再创佳绩！</textarea>
+              </div>
+
+              <div class="grid-2" style="margin-top:10px;">
+                <div class="field">
+                  <label>落款日期</label>
+                  <input type="text" id="certDate" value="" />
+                </div>
+                <div class="field">
+                  <label>喜报/奖状主字体（支持本机字库）</label>
+                  <select id="certFont" class="sys-font-select" data-font-role="cert">
+                    <option value="'KaiTi', 'STKaiti', '楷体', serif" selected>楷体（典雅端庄）</option>
+                    <option value="'STXingkai', '华文行楷', 'KaiTi', serif">华文行楷（飘逸喜庆）</option>
+                    <option value="'STXinwei', '华文新魏', 'KaiTi', serif">华文新魏（大气庄重）</option>
+                    <option value="'FZXiaoBiaoSong-B05S', '方正小标宋简体', 'SimSun', serif">方正小标宋简体（正式证书）</option>
+                  </select>
+                </div>
+                <div class="field" style="grid-column:1 / -1;">
+                  <label>可选：展示学员作品图（竖版喜报效果极佳）</label>
+                  <input type="file" id="certWorkInput" accept="image/*" style="padding:5px;" />
+                </div>
+              </div>
+
+              <div class="row" style="margin-top:14px;justify-content:space-between;">
+                <button type="button" class="btn btn-outline btn-sm" id="certClearWork">清除作品图</button>
+                <button type="button" class="btn btn-seal" id="certBtnDl">⬇️ 导出高清喜报 / 奖状 (.jpg)</button>
+              </div>
+            </div>
+
+            <div class="panel" style="display:flex;flex-direction:column;">
+              <div class="panel-title">高清效果实时预览</div>
+              <div class="preview-stage" style="flex:1;">
+                <canvas id="certCanvas" width="900" height="1200"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 9. 音频转 MP3 ========== -->
+        <section class="tab-page no-print" id="page-to_mp3">
+          <div class="panel">
+            <div class="panel-title">🎵 任意音频转标准 MP3 <small>微信语音/手机录音 m4a / wav / amr / aac / ogg → 通用 MP3</small></div>
+            <div class="dropzone" data-mzone="to_mp3">
+              <div class="ico">🎵</div>
+              <h4>点击或拖入音频文件</h4>
+              <p>转换后教室音响、U盘、PPT 全部通用</p>
+              <div class="selected-file hidden" data-minfo="to_mp3"></div>
+              <input type="file" accept="audio/*,.m4a,.amr,.wma,.ogg,.flac,.wav,.aac" class="hidden" data-minput="to_mp3" />
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>输出音质（码率）</label>
+                <select id="mp3Bitrate">
+                  <option value="128k">128 kbps（听写人声，省空间）</option>
+                  <option value="192k" selected>192 kbps（标准清晰，推荐）</option>
+                  <option value="320k">320 kbps（高保真古风配乐）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>音量调整（解决录音声音小）</label>
+                <select id="mp3Gain">
+                  <option value="0" selected>保持原音量</option>
+                  <option value="5">+5 dB（轻度放大）</option>
+                  <option value="10">+10 dB（明显放大）</option>
+                  <option value="-5">-5 dB（稍微调小）</option>
+                </select>
+              </div>
+            </div>
+            <div class="action-bar">
+              <span class="hint">本地 FFmpeg 极速转换，秒级完成</span>
+              <button type="button" class="btn btn-primary" data-mrun="to_mp3">⚡ 开始转为 MP3</button>
+            </div>
+            <div class="result-box" data-mres="to_mp3"></div>
+          </div>
+        </section>
+
+        <!-- ========== 10. 视频提取音频 ========== -->
+        <section class="tab-page no-print" id="page-extract_mp3">
+          <div class="panel">
+            <div class="panel-title">🎧 从视频提取音频（输出 MP3） <small>快速提取示范视频讲解或古筝纯音乐</small></div>
+            <div class="dropzone" data-mzone="extract_mp3">
+              <div class="ico">🎧</div>
+              <h4>点击或拖入视频文件</h4>
+              <p>支持 MP4 / MOV / MKV / AVI / FLV / WebM</p>
+              <div class="selected-file hidden" data-minfo="extract_mp3"></div>
+              <input type="file" accept="video/*,.mov,.mkv,.avi,.flv,.webm,.mp4" class="hidden" data-minput="extract_mp3" />
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>输出 MP3 音质</label>
+                <select id="extBitrate">
+                  <option value="128k">128 kbps</option>
+                  <option value="192k" selected>192 kbps（推荐）</option>
+                  <option value="320k">320 kbps（高音质）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>音量增益</label>
+                <select id="extGain">
+                  <option value="0" selected>保持原音量</option>
+                  <option value="5">+5 dB 放大</option>
+                  <option value="10">+10 dB 强力放大</option>
+                </select>
+              </div>
+            </div>
+            <div class="action-bar">
+              <span class="hint">只抽音频轨道，大视频也只需几秒钟</span>
+              <button type="button" class="btn btn-primary" data-mrun="extract_mp3">🎧 立即提取 MP3</button>
+            </div>
+            <div class="result-box" data-mres="extract_mp3"></div>
+          </div>
+        </section>
+
+        <!-- ========== 11. 视频转标准 MP4 ========== -->
+        <section class="tab-page no-print" id="page-to_mp4">
+          <div class="panel">
+            <div class="panel-title">🎬 任意视频转标准 MP4 <small>解决苹果 .MOV 或录屏在 PPT / 微信群播不了的问题</small></div>
+            <div class="dropzone" data-mzone="to_mp4">
+              <div class="ico">🎬</div>
+              <h4>点击或拖入任意格式视频</h4>
+              <p>输出全平台兼容的 H.264 + AAC 标准 MP4</p>
+              <div class="selected-file hidden" data-minfo="to_mp4"></div>
+              <input type="file" accept="video/*,.mov,.mkv,.avi,.flv,.webm,.wmv,.ts,.mp4" class="hidden" data-minput="to_mp4" />
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>清晰度档位</label>
+                <select id="mp4Crf">
+                  <option value="20">高画质（适合大屏/投影）</option>
+                  <option value="23" selected>标准清晰（微信/PPT 推荐）</option>
+                  <option value="27">轻度压缩（体积更小）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>限制分辨率</label>
+                <select id="mp4MaxH">
+                  <option value="0" selected>保持原分辨率</option>
+                  <option value="1080">限制 1080P</option>
+                  <option value="720">限制 720P</option>
+                </select>
+              </div>
+            </div>
+            <div class="action-bar">
+              <span class="hint">自动启用微信/网页秒开优化</span>
+              <button type="button" class="btn btn-primary" data-mrun="to_mp4">🎬 转换为标准 MP4</button>
+            </div>
+            <div class="result-box" data-mres="to_mp4"></div>
+          </div>
+        </section>
+
+        <!-- ========== 12. 视频压缩大小 ========== -->
+        <section class="tab-page no-print" id="page-compress_video">
+          <div class="panel">
+            <div class="panel-title">📦 视频压缩大小 <small>支持自定义想要压到多少 MB，轻松发微信家长群</small></div>
+            <div class="dropzone" data-mzone="compress_video">
+              <div class="ico">📦</div>
+              <h4>点击或拖入需要压缩体积的视频</h4>
+              <p>上传后自动识别时长与大小</p>
+              <div class="selected-file hidden" data-minfo="compress_video"></div>
+              <input type="file" accept="video/*,.mov,.mkv,.avi,.mp4" class="hidden" data-minput="compress_video" />
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label>压缩方式</label>
+                <select id="cvMode">
+                  <option value="target" selected>🎯 按目标大小（指定多少 MB）</option>
+                  <option value="crf">🎚️ 按压缩力度（轻/中/强）</option>
+                </select>
+              </div>
+              <div class="field" id="cvTargetField">
+                <label>目标文件大小上限（MB）</label>
+                <input type="number" id="cvTargetMB" value="20" min="1" max="2000" step="1" />
+                <div class="presets" id="cvPresets">
+                  <button type="button" class="preset-btn" data-mb="10">10 MB</button>
+                  <button type="button" class="preset-btn" data-mb="20">20 MB</button>
+                  <button type="button" class="preset-btn" data-mb="50">50 MB</button>
+                  <button type="button" class="preset-btn" data-mb="100">100 MB</button>
+                </div>
+              </div>
+              <div class="field hidden" id="cvCrfField">
+                <label>压缩力度</label>
+                <select id="cvCrf">
+                  <option value="24">轻度压缩</option>
+                  <option value="28" selected>均衡压缩（推荐）</option>
+                  <option value="33">强力压缩</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>分辨率限制</label>
+                <select id="cvMaxH">
+                  <option value="0">保持原分辨率</option>
+                  <option value="1080">限制 1080P</option>
+                  <option value="720" selected>限制 720P（手机清晰省流量）</option>
+                  <option value="480">限制 480P</option>
+                </select>
+              </div>
+            </div>
+            <div class="action-bar">
+              <span class="hint">按目标 MB 时，根据视频时长自动计算最清晰码率</span>
+              <button type="button" class="btn btn-primary" data-mrun="compress_video">📦 开始压缩视频</button>
+            </div>
+            <div class="result-box" data-mres="compress_video"></div>
+          </div>
+        </section>
+
+        <!-- ========== 13. 静音 / 换配乐 / 变速 / 旋转 ========== -->
+        <section class="tab-page no-print" id="page-video_edit">
+          <div class="panel">
+            <div class="panel-title">🎼 静音 · 换古风配乐 · 变速 · 旋转 <small>多项可同时一步搞定</small></div>
+            <div class="dropzone" data-mzone="video_edit">
+              <div class="ico">🎼</div>
+              <h4>① 点击或拖入主视频文件</h4>
+              <p>去教室杂音、换古筝配乐、加速发视频号、纠正拍歪方向</p>
+              <div class="selected-file hidden" data-minfo="video_edit"></div>
+              <input type="file" accept="video/*,.mov,.mkv,.mp4" class="hidden" data-minput="video_edit" />
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label>播放速度（变速）</label>
+                <select id="veSpeed">
+                  <option value="0.5">0.5x 慢放（看运笔细节）</option>
+                  <option value="0.75">0.75x 稍慢示范</option>
+                  <option value="1" selected>1.0x 原速</option>
+                  <option value="1.5">1.5x 轻快</option>
+                  <option value="2">2.0x 写字打卡快进</option>
+                  <option value="3">3.0x 延时书法大片</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>画面旋转</label>
+                <select id="veRotate">
+                  <option value="none" selected>不旋转</option>
+                  <option value="cw90">顺时针 90°</option>
+                  <option value="ccw90">逆时针 90°</option>
+                  <option value="180">倒转 180°</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>原声处理</label>
+                <label class="checkbox-row" style="height:37px;">
+                  <input type="checkbox" id="veMute" />
+                  <span>🔇 一键静音（去掉教室杂音）</span>
+                </label>
+              </div>
+            </div>
+            <div class="field" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+              <label>② 可选：上传背景音乐替换原声（如古风 MP3）</label>
+              <div class="row">
+                <input type="file" id="veBgmInput" accept="audio/*,.mp3,.m4a,.wav" style="max-width:340px;padding:5px;" />
+                <span class="hint" id="veBgmStatus">未选择配乐（选了后自动替换原声并按视频时长截齐）</span>
+              </div>
+            </div>
+            <div class="action-bar">
+              <span class="hint">例如：2倍速 + 换古风纯音乐，一键出片发家长群/抖音</span>
+              <button type="button" class="btn btn-primary" data-mrun="video_edit">✨ 生成处理后的视频</button>
+            </div>
+            <div class="result-box" data-mres="video_edit"></div>
+          </div>
+        </section>
+
+        <!-- ========== 14. 音视频裁剪 ========== -->
+        <section class="tab-page no-print" id="page-trim">
+          <div class="panel">
+            <div class="panel-title">✂️ 音视频精准裁剪片段 <small>快速剪掉开头结尾多余部分</small></div>
+            <div class="dropzone" data-mzone="trim">
+              <div class="ico">✂️</div>
+              <h4>点击或拖入音频或视频文件</h4>
+              <p>支持 MP3 / M4A / WAV / MP4 / MOV 等</p>
+              <div class="selected-file hidden" data-minfo="trim"></div>
+              <input type="file" accept="audio/*,video/*,.mov,.mkv,.m4a,.mp3,.mp4" class="hidden" data-minput="trim" />
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label>开始时间（如 00:00:05 或 5）</label>
+                <input type="text" id="trimStart" value="00:00:00" />
+              </div>
+              <div class="field">
+                <label>结束时间（留空则到末尾）</label>
+                <input type="text" id="trimEnd" placeholder="例如 00:01:30" />
+              </div>
+              <div class="field">
+                <label>输出格式</label>
+                <select id="trimOutType">
+                  <option value="auto" selected>自动（视频出 MP4，音频出 MP3）</option>
+                  <option value="mp3">强制只输出音频 (MP3)</option>
+                </select>
+              </div>
+            </div>
+            <div class="action-bar">
+              <span class="hint">时间格式支持纯秒数（如 15）或 时:分:秒（如 00:01:25）</span>
+              <button type="button" class="btn btn-primary" data-mrun="trim">✂️ 开始裁剪</button>
+            </div>
+            <div class="result-box" data-mres="trim"></div>
+          </div>
+        </section>
+
+        <!-- ========== 15. 超长图无缝拼接 & 智能切分（新！） ========== -->
+        <section class="tab-page no-print" id="page-longimg">
+          <div class="panel">
+            <div class="sub-tabs" id="liModeTabs">
+              <button type="button" class="sub-tab active" data-limode="stitch">📜 多张长图无缝拼接（竖拼 / 横拼长卷）</button>
+              <button type="button" class="sub-tab" data-limode="split">🔪 超长图一键切分（防微信压糊 / A4分页）</button>
+            </div>
+
+            <!-- 子模式 A：无缝拼接 -->
+            <div id="liStitchBox">
+              <div class="dropzone" id="liDrop">
+                <div class="ico">📜</div>
+                <h4>点击或拖入多张图片 / 多张长图（支持上下调整拼接顺序）</h4>
+                <p>自动统一等宽（或等高）无缝衔接，适合拼好评长图、字帖拼接、横向书法长卷</p>
+                <input type="file" id="liInput" accept="image/*" multiple class="hidden" />
+              </div>
+
+              <div class="grid-auto" style="margin-bottom:12px;">
+                <div class="field">
+                  <label>拼接方向</label>
+                  <select id="liDir">
+                    <option value="vertical" selected>竖向无缝长图（自动统一等宽）</option>
+                    <option value="horizontal">横向书法长卷（自动统一等高）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>统一输出尺寸基准</label>
+                  <select id="liSize">
+                    <option value="1080" selected>1080 px（微信/手机高清，推荐）</option>
+                    <option value="1440">1440 px（超清）</option>
+                    <option value="1920">1920 px（印刷/大屏）</option>
+                    <option value="first">保持第一张图的原始尺寸</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>图与图之间间距（0 为无缝）</label>
+                  <input type="number" id="liGap" value="0" min="0" max="120" />
+                </div>
+                <div class="field">
+                  <label>留白/背景色</label>
+                  <input type="color" id="liBg" value="#ffffff" />
+                </div>
+                <div class="field">
+                  <label>底部可选落款（留空则纯拼接）</label>
+                  <input type="text" id="liFooter" value="" placeholder="例如：邵峰练字 · 家长好评合集" />
+                </div>
+              </div>
+
+              <div class="toolbar">
+                <div class="stats" id="liStats"><span>尚未添加图片</span></div>
+                <div class="row">
+                  <button type="button" class="btn btn-primary" id="liBtnExport" disabled>⬇️ 导出无缝长图 (.jpg)</button>
+                  <button type="button" class="btn btn-danger-ghost" id="liBtnClear" disabled>🗑️ 清空</button>
+                </div>
+              </div>
+              <div class="file-list" id="liList"><div class="empty">添加 2 张及以上图片后可调顺序、实时预览并导出超长图</div></div>
+
+              <div style="margin-top:14px;">
+                <div class="panel-title">长图拼接预览 <small id="liDimHint"></small></div>
+                <div class="preview-stage" style="max-height:460px;align-items:flex-start;">
+                  <canvas id="liCanvas" width="600" height="220"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- 子模式 B：智能切分 -->
+            <div id="liSplitBox" class="hidden">
+              <div class="dropzone" id="spDrop">
+                <div class="ico">🔪</div>
+                <h4>点击或拖入一张超长图</h4>
+                <p>按段数、按固定高度或按 A4 打印页比例一键切分成多张高清图并打包 ZIP</p>
+                <input type="file" id="spInput" accept="image/*" class="hidden" />
+              </div>
+
+              <div class="grid-auto" style="margin-bottom:14px;">
+                <div class="field">
+                  <label>切分方向</label>
+                  <select id="spDir">
+                    <option value="vertical" selected>竖向长图 → 横切分成多段</option>
+                    <option value="horizontal">横向长卷 → 竖切分成多段</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>切分规则</label>
+                  <select id="spRule">
+                    <option value="parts" selected>按平均段数切分（如切 3 段）</option>
+                    <option value="a4">按标准 A4 打印页比例自动分页</option>
+                    <option value="px">按固定像素高度/宽度切分</option>
+                  </select>
+                </div>
+                <div class="field" id="spPartsField">
+                  <label>切分段数</label>
+                  <input type="number" id="spParts" value="3" min="2" max="30" />
+                </div>
+                <div class="field hidden" id="spPxField">
+                  <label>每段最大像素（如 1600）</label>
+                  <input type="number" id="spPx" value="1600" min="200" max="8000" step="100" />
+                </div>
+              </div>
+
+              <div class="toolbar">
+                <div class="stats" id="spStats"><span>尚未选择待切分长图</span></div>
+                <button type="button" class="btn btn-success" id="spBtnRun" disabled>📦 一键切分并打包下载 (ZIP)</button>
+              </div>
+              <div class="preview-stage" style="max-height:460px;align-items:flex-start;">
+                <canvas id="spCanvas" width="600" height="220"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 16. 考级证件照 & 比例裁剪（新！） ========== -->
+        <section class="tab-page no-print" id="page-crop">
+          <div class="grid-2" style="grid-template-columns: 1fr 1.15fr;">
+            <div class="panel">
+              <div class="panel-title">✂️ 证件照与考级尺寸设置 <small>支持换底色 + 限 200KB 导出</small></div>
+              <div class="dropzone" id="crDrop" style="padding:16px;">
+                <h4>📂 点击或拖入照片（证件照 / 书法作品图）</h4>
+                <p>右侧画布可直接用鼠标拖动调整构图位置</p>
+                <input type="file" id="crInput" accept="image/*" class="hidden" />
+              </div>
+
+              <div class="field" style="margin-bottom:10px;">
+                <label>输出规格预设</label>
+                <select id="crPreset">
+                  <option value="295x413" selected>标准一寸证件照 (295 × 413 px)</option>
+                  <option value="413x579">标准二寸证件照 (413 × 579 px)</option>
+                  <option value="413x531">小二寸 / 考级报名照 (413 × 531 px)</option>
+                  <option value="1080x1080">正方形 1:1 (1080 × 1080 px)</option>
+                  <option value="1080x1440">竖版 3:4 (1080 × 1440 px，小红书/朋友圈)</option>
+                  <option value="1920x1080">横版 16:9 (1920 × 1080 px，封面/PPT)</option>
+                  <option value="custom">自定义宽高像素...</option>
+                </select>
+              </div>
+
+              <div class="grid-2 hidden" id="crCustomBox" style="margin-bottom:10px;">
+                <div class="field"><label>宽度 (px)</label><input type="number" id="crW" value="600" min="50" max="4000" /></div>
+                <div class="field"><label>高度 (px)</label><input type="number" id="crH" value="800" min="50" max="4000" /></div>
+              </div>
+
+              <div class="field" style="margin-bottom:10px;">
+                <label><span>缩放照片大小</span><span class="val" id="crZoomVal">100%</span></label>
+                <input type="range" id="crZoom" min="50" max="260" step="1" value="100" />
+              </div>
+
+              <div class="grid-2" style="margin-bottom:10px;">
+                <div class="field">
+                  <label>证件照纯色背景换底</label>
+                  <select id="crBgMode">
+                    <option value="none" selected>保持原背景（不换底）</option>
+                    <option value="#ffffff">一键换纯白底</option>
+                    <option value="#438edb">一键换标准蓝底</option>
+                    <option value="#d92626">一键换标准红底</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label><span>换底容差微调</span><span class="val" id="crTolVal">42</span></label>
+                  <input type="range" id="crTol" min="10" max="100" step="2" value="42" />
+                </div>
+              </div>
+
+              <div class="field" style="margin-bottom:12px;">
+                <label>导出体积上限（考级系统必备）</label>
+                <select id="crMaxKB">
+                  <option value="0" selected>不限制（最高画质）</option>
+                  <option value="100">严格 ≤ 100 KB</option>
+                  <option value="200">严格 ≤ 200 KB（考级报名常用）</option>
+                  <option value="500">严格 ≤ 500 KB</option>
+                </select>
+              </div>
+
+              <div class="row" style="justify-content:space-between;">
+                <button type="button" class="btn btn-outline btn-sm" id="crBtnReset">↺ 居中复位</button>
+                <button type="button" class="btn btn-primary" id="crBtnExport" disabled>⬇️ 导出裁剪成品 (.jpg)</button>
+              </div>
+            </div>
+
+            <div class="panel" style="display:flex;flex-direction:column;">
+              <div class="panel-title">裁剪构图预览 <small>按住鼠标拖动图片微调位置</small></div>
+              <div class="preview-stage" style="flex:1;">
+                <div class="crop-canvas-wrap">
+                  <canvas id="crCanvas" width="295" height="413"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 17. 批量重命名 & 统一格式转换（新！） ========== -->
+        <section class="tab-page no-print" id="page-rename">
+          <div class="panel">
+            <div class="panel-title">📁 批量规范重命名 & 统一格式转换 <small>考级提交、学员档案整理神器</small></div>
+            <div class="grid-auto">
+              <div class="field">
+                <label>命名方式</label>
+                <select id="rnMode">
+                  <option value="seq" selected>统一前缀 + 自动序号（最整齐）</option>
+                  <option value="keep">保留原文件名 + 添加前缀/后缀</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>文件名前缀</label>
+                <input type="text" id="rnPrefix" value="邵峰练字_学员作品_" />
+              </div>
+              <div class="field">
+                <label>文件名后缀（可选）</label>
+                <input type="text" id="rnSuffix" value="" placeholder="例如：_考级" />
+              </div>
+              <div class="field" id="rnSeqField">
+                <label>起始序号 & 补零位数</label>
+                <div class="row-nowrap">
+                  <input type="number" id="rnStart" value="1" min="0" max="9999" />
+                  <select id="rnPad">
+                    <option value="2" selected>两位 (01, 02)</option>
+                    <option value="3">三位 (001, 002)</option>
+                    <option value="1">不补零 (1, 2)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label>格式转换</label>
+                <select id="rnFormat">
+                  <option value="keep">仅改名，保持原文件格式（任意文件通用）</option>
+                  <option value="image/jpeg" selected>图片统一转为标准 JPG (.jpg)</option>
+                  <option value="image/png">图片统一转为 PNG (.png)</option>
+                  <option value="image/webp">图片统一转为 WebP (.webp)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="dropzone" id="rnDrop">
+            <div class="ico">📁</div>
+            <h4>点击或拖入多个文件 / 图片</h4>
+            <p>下方实时预览改名对照表，确认无误后一键打包 ZIP 下载</p>
+            <input type="file" id="rnInput" multiple class="hidden" />
+          </div>
+
+          <div class="panel">
+            <div class="toolbar">
+              <div class="stats" id="rnStats"><span>已选 0 个文件</span></div>
+              <div class="row">
+                <button type="button" class="btn btn-success" id="rnBtnExport" disabled>📦 执行批量改名并打包 (ZIP)</button>
+                <button type="button" class="btn btn-danger-ghost" id="rnBtnClear" disabled>🗑️ 清空</button>
+              </div>
+            </div>
+            <div class="file-list" id="rnList"><div class="empty">拖入文件后即可实时看到“原文件名 → 新文件名”对照</div></div>
+          </div>
+        </section>
+
+        <!-- ========== 18. 招生 / 活动二维码海报生成器（新！） ========== -->
+        <section class="tab-page no-print" id="page-poster">
+          <div class="grid-2" style="grid-template-columns: 1.05fr 1fr;">
+            <div class="panel">
+              <div class="panel-title">📢 招生二维码海报定制 <small>邵峰练字专属 · 发朋友圈高清竖图</small></div>
+
+              <div class="field" style="margin-bottom:10px;">
+                <label>热门招生活动一键套模板</label>
+                <div class="presets" id="psPresets">
+                  <button type="button" class="preset-btn active" data-t="暑期规范字特训营" data-s="纠正握笔坐姿 · 21天写出一手好字" data-p="新生特惠 · 9.9元体验3节正姿课" data-th="redgold">🔥 暑期特训营</button>
+                  <button type="button" class="preset-btn" data-t="秋季规范字精品班" data-s="同步语文生字 · 卷面整洁提分快" data-p="老带新立减 · 预约送专属字帖" data-th="green">🌿 秋季精品班</button>
+                  <button type="button" class="preset-btn" data-t="硬笔书法考级冲刺班" data-s="一对一作品精批 · 助力高分通关" data-p="考前集训 · 名额有限报满即止" data-th="rice">📜 考级冲刺班</button>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field"><label>机构品牌名</label><input type="text" id="psOrg" value="邵峰练字" /></div>
+                <div class="field">
+                  <label>海报视觉风格</label>
+                  <select id="psTheme">
+                    <option value="redgold" selected>喜庆红金（招生活动最吸睛）</option>
+                    <option value="green">典雅书院松绿（高端质感）</option>
+                    <option value="rice">国风宣纸暖金（传统书香）</option>
+                  </select>
+                </div>
+                <div class="field"><label>活动主标题</label><input type="text" id="psTitle" value="暑期规范字特训营" /></div>
+                <div class="field"><label>副标题 / 标语</label><input type="text" id="psSub" value="纠正握笔坐姿 · 21天写出一手好字" /></div>
+                <div class="field" style="grid-column:1 / -1;">
+                  <label>海报主标题字体（自动探测本机全部中文字体）</label>
+                  <select id="psFont" class="sys-font-select" data-font-role="poster">
+                    <option value="'KaiTi', 'STKaiti', '楷体', serif" selected>楷体（国风经典）</option>
+                    <option value="'STXingkai', '华文行楷', 'KaiTi', serif">华文行楷（书法大气）</option>
+                    <option value="'STXinwei', '华文新魏', 'KaiTi', serif">华文新魏（醒目厚重）</option>
+                    <option value="'FZXiaoBiaoSong-B05S', '方正小标宋简体', 'SimSun', serif">方正小标宋简体</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field" style="margin-top:8px;">
+                <label>优惠/亮点横幅文字</label>
+                <input type="text" id="psPromo" value="新生特惠 · 9.9元体验3节正姿课" />
+              </div>
+
+              <div class="field" style="margin-top:8px;">
+                <label>课程卖点（每行一条，自动排成要点卡片）</label>
+                <textarea id="psBullets">专业老师手把手纠正握笔与坐姿习惯
+同步部编版教材生字，作业卷面明显提分
+小班精细化教学，每节课点评进步看得见</textarea>
+              </div>
+
+              <div class="grid-2" style="margin-top:8px;">
+                <div class="field"><label>咨询电话 / 微信</label><input type="text" id="psPhone" value="咨询热线：请填写您的手机号" /></div>
+                <div class="field"><label>校区地址</label><input type="text" id="psAddr" value="校区地址：请填写校区详细位置" /></div>
+                <div class="field">
+                  <label>上传老师微信二维码图片</label>
+                  <input type="file" id="psQrInput" accept="image/*" style="padding:5px;" />
+                </div>
+                <div class="field">
+                  <label>可选：展示课堂/优秀作品配图</label>
+                  <input type="file" id="psHeroInput" accept="image/*" style="padding:5px;" />
+                </div>
+              </div>
+
+              <div class="row" style="margin-top:14px;justify-content:space-between;">
+                <button type="button" class="btn btn-outline btn-sm" id="psClearImgs">清除二维码/配图</button>
+                <button type="button" class="btn btn-seal" id="psBtnDl">⬇️ 导出超清招生海报 (.jpg)</button>
+              </div>
+            </div>
+
+            <div class="panel" style="display:flex;flex-direction:column;">
+              <div class="panel-title">朋友圈竖版海报实时预览 <small>1080 × 1920 高清</small></div>
+              <div class="preview-stage" style="flex:1;">
+                <canvas id="psCanvas" width="1080" height="1920"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 19. 视频逐帧抓拍 & 运笔步骤分解图（新！） ========== -->
+        <section class="tab-page no-print" id="page-vframe">
+          <div class="panel">
+            <div class="panel-title">🎞️ 视频逐帧抓拍 & 运笔步骤分解图 <small>把写字示范视频一键变成图文步骤教程！</small></div>
+
+            <div class="dropzone" id="vfDrop" style="padding:16px;">
+              <h4>📂 点击或拖入写字示范视频（MP4 / WebM / MOV）</h4>
+              <p>纯本地浏览器实时预览，零等待秒级抓拍高清画面</p>
+              <input type="file" id="vfInput" accept="video/*,.mp4,.webm,.mov" class="hidden" />
+            </div>
+
+            <div class="video-player-box" id="vfPlayerBox">
+              <video id="vfVideo" controls class="hidden"></video>
+              <span class="hint" id="vfEmptyHint" style="color:#9ca3af;">请先在上方拖入一段示范视频</span>
+            </div>
+
+            <div class="row" style="margin-top:12px;justify-content:space-between;">
+              <div class="row">
+                <button type="button" class="btn btn-outline btn-sm" id="vfStepBack5" disabled>⏪ -0.5秒</button>
+                <button type="button" class="btn btn-outline btn-sm" id="vfStepBack1" disabled>◀ -0.1秒</button>
+                <button type="button" class="btn btn-outline btn-sm" id="vfStepFwd1" disabled>▶ +0.1秒</button>
+                <button type="button" class="btn btn-outline btn-sm" id="vfStepFwd5" disabled>⏩ +0.5秒</button>
+                <span class="hint" id="vfTimeInfo">00:00.0</span>
+              </div>
+              <div class="row">
+                <button type="button" class="btn btn-primary" id="vfBtnSnap" disabled>📸 抓拍当前这一帧</button>
+                <button type="button" class="btn btn-outline" id="vfBtnAuto4" disabled>⚡ 自动均匀抽 4 帧</button>
+                <button type="button" class="btn btn-outline" id="vfBtnAuto6" disabled>⚡ 抽 6 帧</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="toolbar">
+              <div class="stats" id="vfStats"><span>已抓拍 0 帧画面</span></div>
+              <div class="row">
+                <select id="vfCols" style="width:140px;height:34px;">
+                  <option value="2" selected>2 列步骤图</option>
+                  <option value="3">3 列步骤图</option>
+                  <option value="1">1 列竖版教程</option>
+                </select>
+                <input type="text" id="vfTitle" value="邵峰练字 · 运笔步骤分解示范" style="width:230px;height:34px;" />
+                <button type="button" class="btn btn-success btn-sm" id="vfBtnExportSheet" disabled>🧩 生成步骤分解图 (.jpg)</button>
+                <button type="button" class="btn btn-outline btn-sm" id="vfBtnZipFrames" disabled>📦 打包原帧 (ZIP)</button>
+                <button type="button" class="btn btn-danger-ghost btn-sm" id="vfBtnClear" disabled>清空</button>
+              </div>
+            </div>
+            <div class="frame-strip" id="vfStrip"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 画质对比弹窗 -->
+  <div class="modal-backdrop no-print" id="compareModal">
+    <div class="modal">
+      <div class="modal-header">
+        <strong id="modalTitle">效果对比</strong>
+        <button type="button" class="btn btn-outline btn-sm" id="modalClose">关闭 (Esc)</button>
+      </div>
+      <div class="modal-body">
+        <div class="compare-box">
+          <div class="compare-head"><span>处理前（原图）</span><span id="modalOrigInfo"></span></div>
+          <div class="compare-img-wrap"><img id="modalOrigImg" alt="" /></div>
+        </div>
+        <div class="compare-box">
+          <div class="compare-head"><span>处理后</span><span id="modalCompInfo"></span></div>
+          <div class="compare-img-wrap"><img id="modalCompImg" alt="" /></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 远程版本更新弹窗 -->
+  <div class="modal-backdrop no-print" id="updateModal">
+    <div class="modal update-modal-box">
+      <div class="modal-header">
+        <strong style="font-family:'FZXiaoBiaoSong-B05S','STZhongsong','SimSun',serif;letter-spacing:1px;">版本与远程在线更新</strong>
+        <button type="button" class="btn btn-outline btn-sm" id="updateModalClose">关闭</button>
+      </div>
+      <div class="update-modal-body">
+        <div class="ver-banner">
+          <div>
+            <div class="hint">当前版本</div>
+            <div class="ver-badge-lg" id="updCurVer">v3.5</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="hint" id="updMirrorHint">三线路云端热更新 · 保留个人排序</div>
+            <div id="updStateTag" class="tag tag-teal" style="margin-top:4px;">等待检查</div>
+          </div>
+        </div>
+
+        <div class="update-notes-box hidden" id="updNotesBox">
+          <strong id="updLatestTitle">发现新版本</strong>
+          <ul id="updNotesList"></ul>
+        </div>
+
+        <div class="hint" id="updMsg" style="min-height:18px;">点击下方「立即检查更新」连接云端仓库检测最新版（断网时自动跳过，不影响离线使用）。</div>
+
+        <div class="row" style="justify-content:space-between;">
+          <div class="row">
+            <button type="button" class="btn btn-outline btn-sm" id="btnCheckNow">重新检查</button>
+            <button type="button" class="btn btn-outline btn-sm hidden" id="btnRollbackVer" title="还原更新前的上一版本">恢复上个版本</button>
+          </div>
+          <button type="button" class="btn btn-seal hidden" id="btnApplyUpdate">立即在线热更新</button>
+        </div>
+
+        <details class="adv-drawer" id="updConfigDrawer">
+          <summary>
+            <span>配置远程更新源（GitHub 仓库 / 自定义源）</span>
+            <span class="adv-arrow">▼</span>
+          </summary>
+          <div class="adv-drawer-body">
+            <div class="field">
+              <label>GitHub 公开仓库（格式：用户名/仓库名）</label>
+              <input type="text" id="updRepoInput" placeholder="例如：shaofeng-calligraphy/toolbox" />
+              <span class="hint">自动启用 jsDelivr CDN + 国内镜像 + GitHub 直连三线路自动切换</span>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>分支名称</label>
+                <input type="text" id="updBranchInput" value="main" />
+              </div>
+              <div class="field">
+                <label>自定义 manifest.json 地址（可选）</label>
+                <input type="text" id="updCustomUrlInput" placeholder="留空则默认走 GitHub 三线路" />
+              </div>
+            </div>
+            <div class="row" style="justify-content:flex-end;">
+              <button type="button" class="btn btn-primary btn-sm" id="btnSaveUpdCfg">保存更新源并检查</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
