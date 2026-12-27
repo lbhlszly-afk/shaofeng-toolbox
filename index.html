@@ -16,7 +16,7 @@
           <h1>邵峰练字</h1>
           <span>文 房 实 用 器</span>
         </div>
-        <div class="brand-folio" title="v3.5 汝窑天青版">叁·伍</div>
+        <div class="brand-folio" title="v3.6 汝窑天青 · 多维分组版">叁·陆</div>
       </div>
 
       <div class="nav-tools-bar">
@@ -26,7 +26,27 @@
           </span>
           <input type="text" class="nav-search" id="navSearch" placeholder="检索功能（印章 / MP3）" />
         </div>
-        <button type="button" class="nav-reset-btn" id="btnResetNav" title="恢复默认顺序并取消置顶">复位</button>
+        <button type="button" class="nav-reset-btn" id="btnResetNav" title="恢复默认分组、顺序与置顶">复位</button>
+      </div>
+
+      <!-- v3.6 分组排布模式切换：按原分类(组内排) / 自建分组 / 扁平直排 -->
+      <div class="nav-mode-bar" id="navModeBar">
+        <button type="button" class="nav-mode-btn active" data-nmode="grouped" title="保留默认4大分类，各分类内部自由拖动排序">原分类排</button>
+        <button type="button" class="nav-mode-btn" data-nmode="custom" title="自由新建/改名分组，把任意功能拖进自建分组">自建分组</button>
+        <button type="button" class="nav-mode-btn" data-nmode="flat" title="取消分类，19项功能一排到底自由排序">扁平直排</button>
+      </div>
+
+      <!-- v3.6 角色工作台预设 + 紧凑模式 + 新建分组按钮 -->
+      <div class="nav-sub-bar">
+        <select class="nav-role-select" id="navRoleSelect" title="一键切换教师场景工作台版本">
+          <option value="">工作台预设…</option>
+          <option value="all">全能默认版（全部展开）</option>
+          <option value="promo">招生宣传版（海报/对比/长图）</option>
+          <option value="teach">日常教务版（字帖/印章/白底/PDF）</option>
+          <option value="media">影音剪辑版（MP4/MP3/抽帧）</option>
+        </select>
+        <button type="button" class="nav-mini-icon-btn hidden" id="btnAddCustomGroup" title="新建一个自定义分类分组">+分组</button>
+        <button type="button" class="nav-mini-icon-btn" id="btnToggleCompact" title="切换舒展/紧凑一屏密度">紧凑</button>
       </div>
 
       <div class="nav-scroll" id="sideNav">
