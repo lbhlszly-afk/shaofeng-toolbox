@@ -266,8 +266,33 @@
   const SVG_GRIP = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="5" y1="7" x2="19" y2="7"/><line x1="5" y1="12" x2="19" y2="12"/><line x1="5" y1="17" x2="19" y2="17"/></svg>';
 
   const navMap = new Map(defaultNavItems.map((it) => [it.tab, it]));
-  let navPrefs = { pinned: [], order: [], lastTab: '', theme: 'celadon' };
+  const defaultGroupNames = Array.from(new Set(defaultNavItems.map((it) => it.group)));
+  function makeDefaultCustomGroups() {
+    return defaultGroupNames.map((gName, idx) => ({
+      id: 'cg_' + (idx + 1),
+      name: gName.replace(/\s+/g, ''),
+      items: defaultNavItems.filter((it) => it.group === gName).map((it) => it.tab)
+    }));
+  }
+
+  let navPrefs = {
+    pinned: [],
+    order: [],
+    groupOrders: {},
+    customGroups: [],
+    navMode: 'grouped',
+    collapsed: [],
+    compact: false,
+    lastTab: '',
+    theme: 'celadon'
+  };
   let prefsLoaded = false;
+
+  const sidebarEl = document.querySelector('.sidebar');
+  const navModeBarEl = document.getElementById('navModeBar');
+  const navRoleSelectEl = document.getElementById('navRoleSelect');
+  const btnAddCustomGroupEl = document.getElementById('btnAddCustomGroup');
+  const btnToggleCompactEl = document.getElementById('btnToggleCompact');
 
   function applyTheme(themeId, saveNow) {
     const valid = ['celadon', 'xuan', 'ink'].includes(themeId) ? themeId : 'celadon';
@@ -281,6 +306,19 @@
     }
   }
 
+  function applyNavToolbarState() {
+    const mode = navPrefs.navMode || 'grouped';
+    document.querySelectorAll('#navModeBar .nav-mode-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.nmode === mode);
+    });
+    if (btnAddCustomGroupEl) btnAddCustomGroupEl.classList.toggle('hidden', mode !== 'custom');
+    if (sidebarEl) sidebarEl.classList.toggle('compact', Boolean(navPrefs.compact));
+    if (btnToggleCompactEl) {
+      btnToggleCompactEl.classList.toggle('active', Boolean(navPrefs.compact));
+      btnToggleCompactEl.textContent = navPrefs.compact ? '舒展' : '紧凑';
+    }
+  }
+
   document.getElementById('themeSwitcher')?.addEventListener('click', (e) => {
     const btn = e.target.closest('.theme-btn');
     if (!btn) return;
@@ -290,9 +328,81 @@
     showToast(`已切换至「${names[t] || t}」雅韵主题`);
   });
 
+  navModeBarEl?.addEventListener('click', async (e) => {
+    const b = e.target.closest('.nav-mode-btn');
+    if (!b) return;
+    const m = b.dataset.nmode;
+    navPrefs.navMode = m;
+    if (m === 'custom' && (!Array.isArray(navPrefs.customGroups) || navPrefs.customGroups.length === 0)) {
+      navPrefs.customGroups = makeDefaultCustomGroups();
+    }
+    applyNavToolbarState();
+    renderSideNav();
+    await saveNavPrefs();
+    const tips = {
+      grouped: '已切换「按原分类排」：保留 4 大分类，组内可自由拖动排序',
+      custom: '已切换「自建分组」：可点「+分组」新建分类，并把功能跨组拖入',
+      flat: '已切换「扁平直排」：全部功能无分类自由排序'
+    };
+    showToast(tips[m] || '已切换排序模式');
+  });
+
+  btnToggleCompactEl?.addEventListener('click', async () => {
+    navPrefs.compact = !navPrefs.compact;
+    applyNavToolbarState();
+    await saveNavPrefs();
+    showToast(navPrefs.compact ? '已切换至「紧凑一屏」视图' : '已切换至「标准舒展」视图');
+  });
+
+  btnAddCustomGroupEl?.addEventListener('click', async () => {
+    const name = prompt('请输入新建分组名称（例如：招生常用、每天必用）：', '我的专属分组');
+    if (!name || !name.trim()) return;
+    if (!Array.isArray(navPrefs.customGroups) || navPrefs.customGroups.length === 0) {
+      navPrefs.customGroups = makeDefaultCustomGroups();
+    }
+    navPrefs.customGroups.unshift({
+      id: 'cg_' + Date.now(),
+      name: name.trim().slice(0, 12),
+      items: []
+    });
+    renderSideNav();
+    await saveNavPrefs();
+    showToast(`已新建分组「${name.trim()}」，按住 ☰ 即可把功能拖进去！`);
+  });
+
+  navRoleSelectEl?.addEventListener('change', async () => {
+    const role = navRoleSelectEl.value;
+    if (!role) return;
+    navRoleSelectEl.value = '';
+    if (role === 'all') {
+      navPrefs.navMode = 'grouped';
+      navPrefs.pinned = [];
+      navPrefs.collapsed = [];
+      showToast('已切换至「全能默认版」（全部 4 大分类展开）');
+    } else if (role === 'promo') {
+      navPrefs.navMode = 'grouped';
+      navPrefs.pinned = ['poster', 'collage', 'longimg', 'cert', 'watermark'];
+      navPrefs.collapsed = ['grp:音 频 处 理', 'grp:影 像 剪 辑'];
+      showToast('已切换至「招生宣传版」：已置顶海报/对比/长图/喜报/水印');
+    } else if (role === 'teach') {
+      navPrefs.navMode = 'grouped';
+      navPrefs.pinned = ['copybook', 'seal', 'scan', 'pdf', 'rename'];
+      navPrefs.collapsed = ['grp:音 频 处 理', 'grp:影 像 剪 辑'];
+      showToast('已切换至「日常教务版」：已置顶字帖/印章/白底黑字/PDF/改名');
+    } else if (role === 'media') {
+      navPrefs.navMode = 'grouped';
+      navPrefs.pinned = ['compress_video', 'video_edit', 'to_mp4', 'vframe', 'to_mp3'];
+      navPrefs.collapsed = ['grp:图 像 处 理', 'grp:文 房 教 学'];
+      showToast('已切换至「影音剪辑版」：已置顶视频压缩/配乐变速/转MP4/抽帧/转MP3');
+    }
+    applyNavToolbarState();
+    renderSideNav();
+    await saveNavPrefs();
+  });
+
   async function saveNavPrefs() {
     const json = JSON.stringify(navPrefs);
-    try { localStorage.setItem('sf_nav_prefs_v31', json); } catch {}
+    try { localStorage.setItem('sf_nav_prefs_v36', json); } catch {}
     try {
       const r = await fetch('/api/prefs', {
         method: 'POST',
@@ -307,7 +417,6 @@
     }
   }
 
-  // 页面即将关闭时再用 sendBeacon 兜底写入一次，确保绝不丢排序
   window.addEventListener('pagehide', () => {
     if (!prefsLoaded) return;
     try {
@@ -316,23 +425,44 @@
     } catch {}
   });
 
+  function ensureCustomGroupsIntegrity() {
+    if (!Array.isArray(navPrefs.customGroups) || navPrefs.customGroups.length === 0) {
+      navPrefs.customGroups = makeDefaultCustomGroups();
+      return;
+    }
+    const seen = new Set();
+    navPrefs.customGroups = navPrefs.customGroups
+      .filter((g) => g && g.id && g.name)
+      .map((g) => {
+        const cleanItems = (Array.isArray(g.items) ? g.items : []).filter((t) => {
+          if (!navMap.has(t) || seen.has(t)) return false;
+          seen.add(t);
+          return true;
+        });
+        return { id: String(g.id), name: String(g.name), items: cleanItems };
+      });
+    if (navPrefs.customGroups.length === 0) {
+      navPrefs.customGroups = makeDefaultCustomGroups();
+      return;
+    }
+    const lastG = navPrefs.customGroups[navPrefs.customGroups.length - 1];
+    for (const it of defaultNavItems) {
+      if (!seen.has(it.tab)) lastG.items.push(it.tab);
+    }
+  }
+
   async function loadNavPrefs() {
     let loaded = null;
     try {
       const r = await fetch('/api/prefs?t=' + Date.now(), { cache: 'no-store' });
       if (r.ok) {
         const d = await r.json();
-        if (d && (Array.isArray(d.pinned) || Array.isArray(d.order))) {
-          if ((d.pinned && d.pinned.length > 0) || (d.order && d.order.length > 0)) {
-            loaded = d;
-          }
-        }
+        if (d && typeof d === 'object') loaded = d;
       }
     } catch {}
     if (!loaded) {
       try {
-        const ls = JSON.parse(localStorage.getItem('sf_nav_prefs_v31') || 'null');
-        if (ls && ((ls.pinned && ls.pinned.length > 0) || (ls.order && ls.order.length > 0))) loaded = ls;
+        loaded = JSON.parse(localStorage.getItem('sf_nav_prefs_v36') || localStorage.getItem('sf_nav_prefs_v31') || 'null');
       } catch {}
     }
     if (loaded) {
@@ -340,17 +470,25 @@
       const validOrder = (Array.isArray(loaded.order) ? loaded.order : []).filter((t) => navMap.has(t));
       const validLast = (typeof loaded.lastTab === 'string' && navMap.has(loaded.lastTab)) ? loaded.lastTab : '';
       const validTheme = ['celadon', 'xuan', 'ink'].includes(loaded.theme) ? loaded.theme : 'celadon';
+      const validMode = ['grouped', 'custom', 'flat'].includes(loaded.navMode) ? loaded.navMode : 'grouped';
+      const validGroupOrders = (loaded.groupOrders && typeof loaded.groupOrders === 'object') ? loaded.groupOrders : {};
+      const validCollapsed = Array.isArray(loaded.collapsed) ? loaded.collapsed : [];
       navPrefs = {
         pinned: Array.from(new Set(validPinned)),
         order: Array.from(new Set(validOrder)),
+        groupOrders: validGroupOrders,
+        customGroups: Array.isArray(loaded.customGroups) ? loaded.customGroups : [],
+        navMode: validMode,
+        collapsed: validCollapsed,
+        compact: Boolean(loaded.compact),
         lastTab: validLast,
         theme: validTheme
       };
     }
     applyTheme(navPrefs.theme || 'celadon', false);
+    applyNavToolbarState();
     prefsLoaded = true;
     renderSideNav();
-    // 优化进入体验：优先打开上次使用的工具，否则优先打开置顶第一项
     const entryTab = navPrefs.lastTab || (navPrefs.pinned.length > 0 ? navPrefs.pinned[0] : '');
     if (entryTab && entryTab !== activeTab) {
       switchTab(entryTab, true);
@@ -402,8 +540,17 @@
     return defaultNavItems.filter((it) => !pinnedSet.has(it.tab)).map((it) => it.tab);
   }
 
-  // 实时跟手 Pointer 拖拽排序（眼睛看到排在哪，松手就 100% 存在哪）
-  function startPointerSort(e, tabId, rowEl, isPinned) {
+  function getItemsInDefaultGroup(gName) {
+    const pinnedSet = new Set(navPrefs.pinned);
+    const defaultInG = defaultNavItems.filter((it) => it.group === gName && !pinnedSet.has(it.tab)).map((it) => it.tab);
+    const saved = navPrefs.groupOrders && Array.isArray(navPrefs.groupOrders[gName]) ? navPrefs.groupOrders[gName] : [];
+    const out = saved.filter((t) => defaultInG.includes(t));
+    for (const t of defaultInG) if (!out.includes(t)) out.push(t);
+    return out;
+  }
+
+  // 实时跟手 Pointer 拖拽排序（支持：置顶区、原分类组内排、自建分组跨组拖、扁平直排）
+  function startPointerSort(e, tabId, rowEl, isPinned, sourceGroupKey) {
     if (e.button !== 0) return;
     e.preventDefault();
     e.stopPropagation();
@@ -411,13 +558,6 @@
     const it = navMap.get(tabId);
     const rect = rowEl.getBoundingClientRect();
     const offsetY = e.clientY - rect.top;
-
-    // 若原本是默认分组视图且拖动的是普通项，立即将当前列表切为自定义排序视图再实时调位
-    if (!isPinned && navPrefs.order.length === 0) {
-      navPrefs.order = getOrderedUnpinned();
-      renderSideNav();
-      rowEl = sideNavEl.querySelector(`.nav-item[data-tab="${tabId}"][data-pinned="0"]`) || rowEl;
-    }
 
     const ghost = document.createElement('div');
     ghost.className = 'nav-drag-ghost';
@@ -428,18 +568,40 @@
     document.body.appendChild(ghost);
 
     rowEl.classList.add('dragging-source');
-    let currentPinned = isPinned;
     let changed = false;
 
     function onMove(ev) {
       ghost.style.top = (ev.clientY - offsetY) + 'px';
-
-      // 边缘自动滚动侧边栏
       const navRect = sideNavEl.getBoundingClientRect();
       if (ev.clientY < navRect.top + 32) sideNavEl.scrollTop -= 8;
       else if (ev.clientY > navRect.bottom - 32) sideNavEl.scrollTop += 8;
 
-      // 查找指针当前所在目标行
+      const mode = navPrefs.navMode || 'grouped';
+
+      sideNavEl.querySelectorAll('.drag-target-grp').forEach((el) => el.classList.remove('drag-target-grp'));
+      if (mode === 'custom') {
+        const zones = Array.from(sideNavEl.querySelectorAll('.nav-group-dropzone[data-cgid]'));
+        for (const z of zones) {
+          const zr = z.getBoundingClientRect();
+          if (ev.clientY >= zr.top && ev.clientY <= zr.bottom && z.querySelectorAll('.nav-item').length === 0) {
+            z.classList.add('drag-target-grp');
+            const targetCgId = z.dataset.cgid;
+            ensureCustomGroupsIntegrity();
+            navPrefs.pinned = navPrefs.pinned.filter((t) => t !== tabId);
+            navPrefs.customGroups.forEach((g) => { g.items = g.items.filter((t) => t !== tabId); });
+            const tgtG = navPrefs.customGroups.find((g) => g.id === targetCgId);
+            if (tgtG) {
+              tgtG.items.push(tabId);
+              changed = true;
+              renderSideNav();
+              const newSrc = sideNavEl.querySelector(`.nav-item[data-tab="${tabId}"]`);
+              if (newSrc) newSrc.classList.add('dragging-source');
+            }
+            return;
+          }
+        }
+      }
+
       const allRows = Array.from(sideNavEl.querySelectorAll('.nav-item'));
       let hitRow = null;
       for (const r of allRows) {
@@ -450,38 +612,78 @@
           break;
         }
       }
-
       if (!hitRow) return;
+
       const targetTab = hitRow.el.dataset.tab;
       const targetPinned = hitRow.el.dataset.pinned === '1';
+      const targetGrp = hitRow.el.dataset.grp || '';
       const insertBefore = (ev.clientY - hitRow.rect.top) < hitRow.rect.height / 2;
 
-      // 计算新数组，只有确实变了位置才刷新 DOM，丝滑无闪烁
-      let nextPinned = navPrefs.pinned.filter((t) => t !== tabId);
-      let nextOrder = getOrderedUnpinned().filter((t) => t !== tabId);
-
       if (targetPinned) {
+        let nextPinned = navPrefs.pinned.filter((t) => t !== tabId);
         const idx = nextPinned.indexOf(targetTab);
         const pos = idx < 0 ? nextPinned.length : (insertBefore ? idx : idx + 1);
         nextPinned.splice(pos, 0, tabId);
-        // 保留在 order 末尾以便未来取消置顶有位置
-        if (!nextOrder.includes(tabId)) nextOrder.push(tabId);
+        if (nextPinned.join(',') !== navPrefs.pinned.join(',')) {
+          navPrefs.pinned = nextPinned;
+          changed = true;
+          renderSideNav();
+          const newSrc = sideNavEl.querySelector(`.nav-item[data-tab="${tabId}"]`);
+          if (newSrc) newSrc.classList.add('dragging-source');
+        }
+        return;
+      }
+
+      if (mode === 'grouped') {
+        const ownGroup = it.group;
+        if (targetGrp !== ownGroup) return;
+        const wasPinned = navPrefs.pinned.includes(tabId);
+        if (wasPinned) navPrefs.pinned = navPrefs.pinned.filter((t) => t !== tabId);
+
+        const curList = getItemsInDefaultGroup(ownGroup).filter((t) => t !== tabId);
+        const idx = curList.indexOf(targetTab);
+        const pos = idx < 0 ? curList.length : (insertBefore ? idx : idx + 1);
+        curList.splice(pos, 0, tabId);
+
+        const prevStr = (navPrefs.groupOrders[ownGroup] || getItemsInDefaultGroup(ownGroup)).join(',');
+        if (wasPinned || curList.join(',') !== prevStr) {
+          navPrefs.groupOrders[ownGroup] = curList;
+          changed = true;
+          renderSideNav();
+          const newSrc = sideNavEl.querySelector(`.nav-item[data-tab="${tabId}"]`);
+          if (newSrc) newSrc.classList.add('dragging-source');
+        }
+      } else if (mode === 'custom') {
+        ensureCustomGroupsIntegrity();
+        navPrefs.pinned = navPrefs.pinned.filter((t) => t !== tabId);
+        const beforeSnap = JSON.stringify(navPrefs.customGroups);
+        navPrefs.customGroups.forEach((g) => { g.items = g.items.filter((t) => t !== tabId); });
+        const tgtG = navPrefs.customGroups.find((g) => g.id === targetGrp);
+        if (tgtG) {
+          const idx = tgtG.items.indexOf(targetTab);
+          const pos = idx < 0 ? tgtG.items.length : (insertBefore ? idx : idx + 1);
+          tgtG.items.splice(pos, 0, tabId);
+          if (JSON.stringify(navPrefs.customGroups) !== beforeSnap) {
+            changed = true;
+            renderSideNav();
+            const newSrc = sideNavEl.querySelector(`.nav-item[data-tab="${tabId}"]`);
+            if (newSrc) newSrc.classList.add('dragging-source');
+          }
+        }
       } else {
+        navPrefs.pinned = navPrefs.pinned.filter((t) => t !== tabId);
+        const nextOrder = getOrderedUnpinned().filter((t) => t !== tabId);
         const idx = nextOrder.indexOf(targetTab);
         const pos = idx < 0 ? nextOrder.length : (insertBefore ? idx : idx + 1);
         nextOrder.splice(pos, 0, tabId);
-      }
-
-      const samePinned = nextPinned.join(',') === navPrefs.pinned.join(',');
-      const sameOrder = nextOrder.join(',') === (navPrefs.order.length ? navPrefs.order : getOrderedUnpinned()).join(',');
-      if (!samePinned || !sameOrder) {
-        navPrefs.pinned = nextPinned;
-        navPrefs.order = nextOrder;
-        currentPinned = targetPinned;
-        changed = true;
-        renderSideNav();
-        const newSrc = sideNavEl.querySelector(`.nav-item[data-tab="${tabId}"]`);
-        if (newSrc) newSrc.classList.add('dragging-source');
+        const prevStr = (navPrefs.order.length ? navPrefs.order : getOrderedUnpinned()).join(',');
+        if (nextOrder.join(',') !== prevStr) {
+          navPrefs.order = nextOrder;
+          changed = true;
+          renderSideNav();
+          const newSrc = sideNavEl.querySelector(`.nav-item[data-tab="${tabId}"]`);
+          if (newSrc) newSrc.classList.add('dragging-source');
+        }
       }
     }
 
@@ -490,11 +692,12 @@
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('pointercancel', onUp);
       ghost.remove();
-      sideNavEl.querySelectorAll('.dragging-source').forEach((el) => el.classList.remove('dragging-source'));
-
+      sideNavEl.querySelectorAll('.dragging-source,.drag-target-grp').forEach((el) => {
+        el.classList.remove('dragging-source', 'drag-target-grp');
+      });
       if (changed) {
         const ok = await saveNavPrefs();
-        showToast(ok ? `✅ 已保存「${it.label}」的新顺序（重开软件生效）` : `已更新「${it.label}」的新顺序`);
+        showToast(ok ? `已保存「${it.label}」的新位置` : `已更新「${it.label}」的新位置`);
       }
     }
 
@@ -503,12 +706,13 @@
     window.addEventListener('pointercancel', onUp);
   }
 
-  function createNavRowEl(tabId, isPinned) {
+  function createNavRowEl(tabId, isPinned, groupKey) {
     const it = navMap.get(tabId);
     const row = document.createElement('div');
     row.className = 'nav-item' + (it.tab === activeTab ? ' active' : '');
     row.dataset.tab = it.tab;
     row.dataset.pinned = isPinned ? '1' : '0';
+    row.dataset.grp = groupKey || '';
     row.dataset.title = it.title;
     row.dataset.sub = it.sub;
     row.setAttribute('role', 'button');
@@ -524,7 +728,7 @@
     `;
 
     row.querySelector('.nav-drag-handle').addEventListener('pointerdown', (e) => {
-      startPointerSort(e, it.tab, row, isPinned);
+      startPointerSort(e, it.tab, row, isPinned, groupKey);
     });
 
     return row;
@@ -542,8 +746,16 @@
       navPrefs.pinned.push(tabId);
       renderSideNav();
       await saveNavPrefs();
-      showToast(`📌 已置顶「${it.label}」并自动保存`);
+      showToast(`已置顶「${it.label}」并自动保存`);
     }
+  }
+
+  async function toggleGroupCollapse(collapseKey) {
+    const set = new Set(navPrefs.collapsed || []);
+    if (set.has(collapseKey)) set.delete(collapseKey); else set.add(collapseKey);
+    navPrefs.collapsed = Array.from(set);
+    renderSideNav();
+    await saveNavPrefs();
   }
 
   function renderSideNav() {
@@ -556,46 +768,135 @@
       return (it.label + ' ' + it.title + ' ' + it.sub + ' ' + it.group).toLowerCase().includes(q);
     };
 
+    const collapsedSet = new Set(navPrefs.collapsed || []);
+
     const pinnedVisible = navPrefs.pinned.filter(matchSearch);
     if (pinnedVisible.length > 0) {
+      const pKey = 'pinned';
+      const isCol = !q && collapsedSet.has(pKey);
       const pTitle = document.createElement('div');
-      pTitle.className = 'nav-group-title pinned-title';
-      pTitle.innerHTML = `<span>常 用 置 顶</span>`;
+      pTitle.className = 'nav-group-title pinned-title' + (isCol ? ' collapsed' : '');
+      pTitle.innerHTML = `<span class="grp-left"><span class="grp-caret">▼</span><span>常 用 置 顶</span></span><span class="grp-line"></span>`;
+      pTitle.addEventListener('click', () => toggleGroupCollapse(pKey));
       sideNavEl.appendChild(pTitle);
 
-      const zone = document.createElement('div');
-      zone.className = 'pinned-zone';
-      pinnedVisible.forEach((t) => zone.appendChild(createNavRowEl(t, true)));
-      sideNavEl.appendChild(zone);
+      if (!isCol) {
+        const zone = document.createElement('div');
+        zone.className = 'pinned-zone';
+        pinnedVisible.forEach((t) => zone.appendChild(createNavRowEl(t, true, 'pinned')));
+        sideNavEl.appendChild(zone);
+      }
     }
 
-    const unpinned = getOrderedUnpinned().filter(matchSearch);
-    if (!unpinned.length && !pinnedVisible.length) {
-      sideNavEl.innerHTML = '<div style="padding:18px 10px;text-align:center;color:var(--muted);font-size:12px;">未检索到匹配功能</div>';
+    if (q) {
+      const matched = defaultNavItems.map((it) => it.tab).filter((t) => !navPrefs.pinned.includes(t) && matchSearch(t));
+      if (!matched.length && !pinnedVisible.length) {
+        sideNavEl.innerHTML = '<div style="padding:18px 10px;text-align:center;color:var(--muted);font-size:12px;">未检索到匹配功能</div>';
+        return;
+      }
+      if (matched.length > 0) {
+        const gTitle = document.createElement('div');
+        gTitle.className = 'nav-group-title';
+        gTitle.innerHTML = '<span class="grp-left"><span>检 索 结 果</span></span><span class="grp-line"></span>';
+        sideNavEl.appendChild(gTitle);
+        matched.forEach((t) => sideNavEl.appendChild(createNavRowEl(t, false, 'search')));
+      }
       return;
     }
 
-    if (navPrefs.order.length > 0 || q) {
-      if (unpinned.length > 0) {
+    const mode = navPrefs.navMode || 'grouped';
+
+    if (mode === 'grouped') {
+      for (const gName of defaultGroupNames) {
+        const itemsInG = getItemsInDefaultGroup(gName);
+        if (itemsInG.length === 0) continue;
+        const cKey = 'grp:' + gName;
+        const isCol = collapsedSet.has(cKey);
+
         const gTitle = document.createElement('div');
-        gTitle.className = 'nav-group-title';
-        gTitle.innerHTML = q ? '<span>检 索 结 果</span>' : '<span>自 定 序 列</span>';
+        gTitle.className = 'nav-group-title' + (isCol ? ' collapsed' : '');
+        gTitle.title = '点击折叠或展开此分组';
+        gTitle.innerHTML = `<span class="grp-left"><span class="grp-caret">▼</span><span>${gName}</span></span><span class="grp-line"></span>`;
+        gTitle.addEventListener('click', () => toggleGroupCollapse(cKey));
         sideNavEl.appendChild(gTitle);
-        unpinned.forEach((t) => sideNavEl.appendChild(createNavRowEl(t, false)));
-      }
-    } else {
-      let lastGroup = '';
-      for (const t of unpinned) {
-        const it = navMap.get(t);
-        if (it.group !== lastGroup) {
-          lastGroup = it.group;
-          const gTitle = document.createElement('div');
-          gTitle.className = 'nav-group-title';
-          gTitle.textContent = lastGroup;
-          sideNavEl.appendChild(gTitle);
+
+        if (!isCol) {
+          const box = document.createElement('div');
+          box.className = 'nav-group-dropzone';
+          itemsInG.forEach((t) => box.appendChild(createNavRowEl(t, false, gName)));
+          sideNavEl.appendChild(box);
         }
-        sideNavEl.appendChild(createNavRowEl(t, false));
       }
+      return;
+    }
+
+    if (mode === 'custom') {
+      ensureCustomGroupsIntegrity();
+      const pinnedSet = new Set(navPrefs.pinned);
+      for (const grp of navPrefs.customGroups) {
+        const visibleTabs = grp.items.filter((t) => !pinnedSet.has(t));
+        const cKey = 'cg:' + grp.id;
+        const isCol = collapsedSet.has(cKey);
+
+        const gTitle = document.createElement('div');
+        gTitle.className = 'nav-group-title' + (isCol ? ' collapsed' : '');
+        gTitle.innerHTML = `
+          <span class="grp-left"><span class="grp-caret">▼</span><span>${grp.name}</span></span>
+          <span class="grp-line"></span>
+          <span class="grp-actions">
+            <button type="button" class="grp-act-btn" data-cg-ren="${grp.id}" title="重命名此分组">改名</button>
+            ${navPrefs.customGroups.length > 1 ? `<button type="button" class="grp-act-btn del" data-cg-del="${grp.id}" title="删除此分组">删</button>` : ''}
+          </span>
+        `;
+        gTitle.addEventListener('click', async (e) => {
+          const ren = e.target.closest('[data-cg-ren]');
+          if (ren) {
+            e.stopPropagation();
+            const nn = prompt('输入新的分组名称：', grp.name);
+            if (nn && nn.trim()) {
+              grp.name = nn.trim().slice(0, 12);
+              renderSideNav(); await saveNavPrefs();
+              showToast(`分组已更名为「${grp.name}」`);
+            }
+            return;
+          }
+          const del = e.target.closest('[data-cg-del]');
+          if (del) {
+            e.stopPropagation();
+            if (!confirm(`确定删除分组「${grp.name}」？（里面的功能会自动移到其他分组，不会丢失）`)) return;
+            const leftovers = grp.items.slice();
+            navPrefs.customGroups = navPrefs.customGroups.filter((x) => x.id !== grp.id);
+            if (navPrefs.customGroups.length > 0) navPrefs.customGroups[0].items.push(...leftovers);
+            renderSideNav(); await saveNavPrefs();
+            showToast(`已删除分组「${grp.name}」`);
+            return;
+          }
+          toggleGroupCollapse(cKey);
+        });
+        sideNavEl.appendChild(gTitle);
+
+        if (!isCol) {
+          const box = document.createElement('div');
+          box.className = 'nav-group-dropzone' + (visibleTabs.length === 0 ? ' empty-grp' : '');
+          box.dataset.cgid = grp.id;
+          if (visibleTabs.length === 0) {
+            box.textContent = '拖入功能到此分组';
+          } else {
+            visibleTabs.forEach((t) => box.appendChild(createNavRowEl(t, false, grp.id)));
+          }
+          sideNavEl.appendChild(box);
+        }
+      }
+      return;
+    }
+
+    const unpinned = getOrderedUnpinned();
+    if (unpinned.length > 0) {
+      const gTitle = document.createElement('div');
+      gTitle.className = 'nav-group-title';
+      gTitle.innerHTML = '<span class="grp-left"><span>全 部 功 能 · 扁 平 排</span></span><span class="grp-line"></span>';
+      sideNavEl.appendChild(gTitle);
+      unpinned.forEach((t) => sideNavEl.appendChild(createNavRowEl(t, false, 'flat')));
     }
   }
 
@@ -632,10 +933,21 @@
 
   btnResetNavEl.addEventListener('click', async () => {
     navSearchEl.value = '';
-    navPrefs = { pinned: [], order: [], lastTab: activeTab, theme: navPrefs.theme || 'celadon' };
+    navPrefs = {
+      pinned: [],
+      order: [],
+      groupOrders: {},
+      customGroups: [],
+      navMode: 'grouped',
+      collapsed: [],
+      compact: false,
+      lastTab: activeTab,
+      theme: navPrefs.theme || 'celadon'
+    };
+    applyNavToolbarState();
     renderSideNav();
     await saveNavPrefs();
-    showToast('已恢复默认分组顺序并保存');
+    showToast('已恢复默认 4 大分组与初始顺序');
   });
 
   loadNavPrefs();
